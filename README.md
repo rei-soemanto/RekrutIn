@@ -1,0 +1,86 @@
+# RekrutIn
+
+A hiring-decision recommender with a full MLOps workflow. Enter a candidate's ten recruitment attributes in a simple web page and RekrutIn recommends hired or not hired, shows the probability against the decision threshold, and lists the three features that mattered most. Every model behind it was trained and compared in one MLflow notebook, tracked in MLflow, exported as a pickle file and served from a Docker container.
+
+Built for the Machine Learning course at Universitas Ciputra Surabaya. Supports SDG 8 (decent work) and SDG 10 (reduced inequalities). The model is trained on synthetic data and is a decision aid only: a person always makes the final decision.
+
+## How it works
+
+| Step | Technique |
+|---|---|
+| Prepare the data | Validation against the feature definitions, one stratified 70/15/15 split with a fixed seed |
+| Preprocess | scikit-learn Pipeline: StandardScaler for numbers, one-hot encoding for categories |
+| Train and compare | Logistic Regression, Decision Tree, Random Forest, XGBoost and SVM, tuned with GridSearchCV and stratified 5-fold cross-validation, against a majority-class baseline |
+| Handle uneven classes | Class weighting and a decision threshold tuned on the validation set |
+| Track everything | MLflow: parameters, metrics, charts and the model of every run; the Model Registry for versions |
+| Choose and check | Best validation F1, one evaluation on the test set, recall and selection rate per gender and age group |
+| Serve | The selected pipeline as a pickle file behind a FastAPI endpoint and a one-page HTML frontend, in Docker |
+
+## Repository layout
+
+| Path | What |
+|---|---|
+| `notebooks/rekrutin.ipynb` | The MLflow notebook: data, preprocessing, tuning, selection, fairness, export |
+| `src/rekrutin` | The Python package the notebook and the app use |
+| `app` | FastAPI service and the HTML page |
+| `data` | The dataset and the fixed split |
+| `models` | The exported model and its metadata |
+| `shared` | Settings, feature definitions and the API contract |
+| `tests` | pytest suites |
+| `docs` | Architecture, data report, evaluation results, report material |
+
+## Prerequisites
+
+- [uv](https://docs.astral.sh/uv/) (it installs Python 3.11 itself)
+- Docker, to build and run the container
+
+## Setup and run
+
+```bash
+uv sync
+uv run mlflow ui --backend-store-uri sqlite:///mlflow.db --port 5000   # http://localhost:5000
+uv run jupyter lab notebooks/rekrutin.ipynb                            # run the experiments
+uv run uvicorn app.main:app --reload --port 8000                       # http://localhost:8000
+
+docker build -t rekrutin .
+docker run --rm -p 7860:7860 rekrutin                                  # http://localhost:7860
+```
+
+## Dataset
+
+Predicting Hiring Decisions in Recruitment Data by Rabie El Kharoua, published on Kaggle under CC BY 4.0. 1,500 synthetic candidate records with 10 features and a binary hiring decision.
+
+## Never commit
+
+The MLflow store (`mlflow.db`, `mlartifacts/`, `mlruns/`), prediction logs, notebook outputs and `.env` files.
+
+## Features
+
+| Feature | Status |
+|---|---|
+| Repository and CI | Not started |
+| Feature definitions and API contract | Not started |
+| Data validation and exploration | Not started |
+| Stratified split | Not started |
+| MLflow tracking | Not started |
+| Preprocessing pipeline | Not started |
+| Baseline models | Not started |
+| Model tuning | Not started |
+| Class weighting and threshold | Not started |
+| Evaluation metrics and charts | Not started |
+| Model selection and test evaluation | Not started |
+| Fairness check | Not started |
+| Prediction explanation | Not started |
+| Pickle export and model registry | Not started |
+| Prediction API | Not started |
+| Web page | Not started |
+| Docker image and Hugging Face Space | Not started |
+
+## Progress so far
+
+Nothing finished yet.
+
+## Contributors
+
+| Name | What they built |
+|---|---|

@@ -1,0 +1,61 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.coverage
+htmlcov/
+
+# MLflow tracking store and artifacts (shown in the MLflow web interface, never committed)
+mlflow.db
+mlflow.db-journal
+mlartifacts/
+mlruns/
+
+# Prediction logs
+logs/
+
+# Model files except the exported model
+*.joblib
+*.onnx
+*.pt
+*.pth
+models/*
+!models/model.pkl
+!models/model.json
+!models/README.md
+
+# Data except the committed dataset and split
+data/*
+!data/README.md
+!data/raw/
+data/raw/*
+!data/raw/recruitment_data.csv
+!data/splits/
+data/splits/*
+!data/splits/split.json
+
+# Local-only agent and team files (shared by zip, never committed)
+/AGENTS.md
+/CLAUDE.md
+/DESIGN.md
+/PRODUCT.md
+/owners.txt
+/schedule.txt
+/plan/
+/graphify-out/
+.mcp.json
+.claude/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json

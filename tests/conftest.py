@@ -1,0 +1,52 @@
+from collections.abc import Iterator
+from pathlib import Path
+
+import mlflow
+import numpy as np
+import pandas as pd
+import pytest
+
+SAMPLE_ROWS = 200
+SAMPLE_SEED = 7
+
+
+@pytest.fixture(scope="session")
+def generated_sample() -> pd.DataFrame:
+    rng = np.random.default_rng(SAMPLE_SEED)
+    sample = pd.DataFrame(
+        {
+            "Age": rng.integers(20, 51, SAMPLE_ROWS),
+            "Gender": rng.integers(0, 2, SAMPLE_ROWS),
+            "EducationLevel": rng.integers(1, 5, SAMPLE_ROWS),
+            "ExperienceYears": rng.integers(0, 16, SAMPLE_ROWS),
+            "PreviousCompanies": rng.integers(1, 6, SAMPLE_ROWS),
+            "DistanceFromCompany": rng.uniform(1, 50, SAMPLE_ROWS),
+            "InterviewScore": rng.integers(0, 101, SAMPLE_ROWS),
+            "SkillScore": rng.integers(0, 101, SAMPLE_ROWS),
+            "PersonalityScore": rng.integers(0, 101, SAMPLE_ROWS),
+            "RecruitmentStrategy": rng.integers(1, 4, SAMPLE_ROWS),
+        }
+    )
+    score = (
+        sample["InterviewScore"]
+        + sample["SkillScore"]
+        + sample["PersonalityScore"]
+        + 60 * (sample["RecruitmentStrategy"] == 1)
+        + rng.normal(0, 20, SAMPLE_ROWS)
+    )
+    sample["HiringDecision"] = (score > score.quantile(0.7)).astype(int)
+    return sample
+
+
+@pytest.fixture
+def sample_frame(generated_sample: pd.DataFrame) -> pd.DataFrame:
+    return generated_sample.copy()
+
+
+@pytest.fixture
+def tracking_uri(tmp_path: Path) -> Iterator[str]:
+    previous = mlflow.get_tracking_uri()
+    uri = f"sqlite:///{(tmp_path / 'mlflow.db').as_posix()}"
+    mlflow.set_tracking_uri(uri)
+    yield uri
+    mlflow.set_tracking_uri(previous)

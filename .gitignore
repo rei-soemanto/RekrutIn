@@ -49,6 +49,7 @@ data/splits/*
 /PRODUCT.md
 /owners.txt
 /schedule.txt
+/author.txt
 /plan/
 /graphify-out/
 .mcp.json

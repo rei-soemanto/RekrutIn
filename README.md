@@ -38,6 +38,7 @@ Built for the Machine Learning course at Universitas Ciputra Surabaya. Supports 
 
 ```bash
 uv sync
+uv run nbstripout --install                                            # once per clone, clears notebook outputs on commit
 uv run mlflow ui --backend-store-uri sqlite:///mlflow.db --port 5000   # http://localhost:5000
 uv run jupyter lab notebooks/rekrutin.ipynb                            # run the experiments
 uv run uvicorn app.main:app --reload --port 8000                       # http://localhost:8000
@@ -58,7 +59,7 @@ The MLflow store (`mlflow.db`, `mlartifacts/`, `mlruns/`), prediction logs, note
 
 | Feature | Status |
 |---|---|
-| Repository and CI | Not started |
+| Repository and CI | Done |
 | Feature definitions and API contract | Not started |
 | Data validation and exploration | Not started |
 | Stratified split | Not started |
@@ -78,9 +79,10 @@ The MLflow store (`mlflow.db`, `mlartifacts/`, `mlruns/`), prediction logs, note
 
 ## Progress so far
 
-Nothing finished yet.
+- The project installs with one command, and every pull request is checked for linting, formatting, tests and leftover notebook outputs.
 
 ## Contributors
 
 | Name | What they built |
 |---|---|
+| Rei Putra Soemanto | The project setup, the test setup with a generated sample, and the automatic checks on every pull request |

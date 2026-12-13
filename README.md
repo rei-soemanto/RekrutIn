@@ -60,7 +60,7 @@ The MLflow store (`mlflow.db`, `mlartifacts/`, `mlruns/`), prediction logs, note
 | Feature | Status |
 |---|---|
 | Repository and CI | Done |
-| Feature definitions and API contract | Not started |
+| Feature definitions and API contract | Done |
 | Data validation and exploration | Not started |
 | Stratified split | Not started |
 | MLflow tracking | Not started |
@@ -80,9 +80,10 @@ The MLflow store (`mlflow.db`, `mlartifacts/`, `mlruns/`), prediction logs, note
 ## Progress so far
 
 - The project installs with one command, and every pull request is checked for linting, formatting, tests and leftover notebook outputs.
+- The ten candidate features, the experiment settings and the format of a prediction are each defined in one place, and the tests fail if they stop matching.
 
 ## Contributors
 
 | Name | What they built |
 |---|---|
-| Rei Putra Soemanto | The project setup, the test setup with a generated sample, and the automatic checks on every pull request |
+| Rei Putra Soemanto | The project setup, the test setup with a generated sample, the automatic checks on every pull request, and the feature definitions, settings and prediction format that the notebook and the app share |

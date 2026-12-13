@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PredictionRequest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "age",
+    "gender",
+    "educationLevel",
+    "experienceYears",
+    "previousCompanies",
+    "distanceFromCompany",
+    "interviewScore",
+    "skillScore",
+    "personalityScore",
+    "recruitmentStrategy"
+  ],
+  "properties": {
+    "age": {
+      "type": "integer",
+      "minimum": 20,
+      "maximum": 50
+    },
+    "gender": {
+      "type": "integer",
+      "enum": [
+        0,
+        1
+      ]
+    },
+    "educationLevel": {
+      "type": "integer",
+      "enum": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "experienceYears": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 15
+    },
+    "previousCompanies": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5
+    },
+    "distanceFromCompany": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 50
+    },
+    "interviewScore": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "skillScore": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "personalityScore": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "recruitmentStrategy": {
+      "type": "integer",
+      "enum": [
+        1,
+        2,
+        3
+      ]
+    }
+  }
+}

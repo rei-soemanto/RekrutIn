@@ -1,0 +1,144 @@
+{
+  "features": [
+    {
+      "name": "Age",
+      "key": "age",
+      "label": "Usia",
+      "type": "integer",
+      "min": 20,
+      "max": 50,
+      "unit": "tahun",
+      "step": 1
+    },
+    {
+      "name": "Gender",
+      "key": "gender",
+      "label": "Jenis kelamin",
+      "type": "binary",
+      "categories": [
+        {
+          "value": 0,
+          "label": "Laki-laki"
+        },
+        {
+          "value": 1,
+          "label": "Perempuan"
+        }
+      ],
+      "labelsConfirmed": false
+    },
+    {
+      "name": "EducationLevel",
+      "key": "educationLevel",
+      "label": "Tingkat pendidikan",
+      "type": "category",
+      "categories": [
+        {
+          "value": 1,
+          "label": "Sarjana (tipe 1)"
+        },
+        {
+          "value": 2,
+          "label": "Sarjana (tipe 2)"
+        },
+        {
+          "value": 3,
+          "label": "Magister"
+        },
+        {
+          "value": 4,
+          "label": "Doktor"
+        }
+      ],
+      "labelsConfirmed": false
+    },
+    {
+      "name": "ExperienceYears",
+      "key": "experienceYears",
+      "label": "Lama pengalaman (tahun)",
+      "type": "integer",
+      "min": 0,
+      "max": 15,
+      "unit": "tahun",
+      "step": 1
+    },
+    {
+      "name": "PreviousCompanies",
+      "key": "previousCompanies",
+      "label": "Jumlah perusahaan sebelumnya",
+      "type": "integer",
+      "min": 1,
+      "max": 5,
+      "unit": "perusahaan",
+      "step": 1
+    },
+    {
+      "name": "DistanceFromCompany",
+      "key": "distanceFromCompany",
+      "label": "Jarak ke perusahaan (km)",
+      "type": "float",
+      "min": 1,
+      "max": 50,
+      "unit": "km",
+      "step": 0.1
+    },
+    {
+      "name": "InterviewScore",
+      "key": "interviewScore",
+      "label": "Skor wawancara",
+      "type": "integer",
+      "min": 0,
+      "max": 100,
+      "unit": null,
+      "step": 1
+    },
+    {
+      "name": "SkillScore",
+      "key": "skillScore",
+      "label": "Skor keterampilan",
+      "type": "integer",
+      "min": 0,
+      "max": 100,
+      "unit": null,
+      "step": 1
+    },
+    {
+      "name": "PersonalityScore",
+      "key": "personalityScore",
+      "label": "Skor kepribadian",
+      "type": "integer",
+      "min": 0,
+      "max": 100,
+      "unit": null,
+      "step": 1
+    },
+    {
+      "name": "RecruitmentStrategy",
+      "key": "recruitmentStrategy",
+      "label": "Strategi rekrutmen",
+      "type": "category",
+      "categories": [
+        {
+          "value": 1,
+          "label": "Agresif"
+        },
+        {
+          "value": 2,
+          "label": "Moderat"
+        },
+        {
+          "value": 3,
+          "label": "Konservatif"
+        }
+      ],
+      "labelsConfirmed": false
+    }
+  ],
+  "target": {
+    "name": "HiringDecision",
+    "values": [
+      0,
+      1
+    ]
+  }
+}

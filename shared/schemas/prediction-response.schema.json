@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PredictionResponse",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "prediction",
+    "label",
+    "probability",
+    "threshold",
+    "topFeatures",
+    "model",
+    "note"
+  ],
+  "properties": {
+    "prediction": {
+      "type": "integer",
+      "enum": [
+        0,
+        1
+      ]
+    },
+    "label": {
+      "type": "string",
+      "enum": [
+        "hired",
+        "not_hired"
+      ]
+    },
+    "probability": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "threshold": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "topFeatures": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "feature",
+          "label",
+          "value",
+          "effect",
+          "direction"
+        ],
+        "properties": {
+          "feature": {
+            "type": "string",
+            "enum": [
+              "age",
+              "gender",
+              "educationLevel",
+              "experienceYears",
+              "previousCompanies",
+              "distanceFromCompany",
+              "interviewScore",
+              "skillScore",
+              "personalityScore",
+              "recruitmentStrategy"
+            ]
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "value": {
+            "type": "number"
+          },
+          "effect": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "raises",
+              "lowers",
+              "none"
+            ]
+          }
+        }
+      }
+    },
+    "model": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "runId",
+        "name",
+        "algorithm"
+      ],
+      "properties": {
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "runId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "algorithm": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "note": {
+      "const": "Hasil ini rekomendasi untuk membantu perekrut. Keputusan akhir tetap di tangan manusia. Model dilatih dengan data sintetis."
+    }
+  }
+}

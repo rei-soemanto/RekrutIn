@@ -62,7 +62,7 @@ The MLflow store (`mlflow.db`, `mlartifacts/`, `mlruns/`), prediction logs, note
 | Repository and CI | Done |
 | Feature definitions and API contract | Done |
 | Data validation and exploration | In progress |
-| Stratified split | Not started |
+| Stratified split | Done |
 | MLflow tracking | Not started |
 | Preprocessing pipeline | Not started |
 | Baseline models | Not started |
@@ -83,9 +83,10 @@ The MLflow store (`mlflow.db`, `mlartifacts/`, `mlruns/`), prediction logs, note
 - The ten candidate features, the experiment settings and the format of a prediction are each defined in one place, and the tests fail if they stop matching.
 - The dataset is in the repository with its source and licence, and one function checks it against the feature definitions and lists every problem it finds without changing the data.
 - A data report can be generated with the class balance, the share of candidates hired for each feature and the correlations.
+- The data is split once into 1,050 training, 225 validation and 225 test rows with the same share of hired candidates in each, and every run loads that same split.
 
 ## Contributors
 
 | Name | What they built |
 |---|---|
-| Rei Putra Soemanto | The project setup, the test setup with a generated sample, the automatic checks on every pull request, the feature definitions, settings and prediction format that the notebook and the app share, and the dataset checks and the generated data report with its charts |
+| Rei Putra Soemanto | The project setup, the test setup with a generated sample, the automatic checks on every pull request, the feature definitions, settings and prediction format that the notebook and the app share, the dataset checks, the generated data report with its charts, and the fixed training, validation and test split |

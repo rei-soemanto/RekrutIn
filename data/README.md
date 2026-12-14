@@ -10,6 +10,7 @@
 | Downloaded | 14 December 2026 |
 | File | `raw/recruitment_data.csv`, unchanged |
 | Size | 1,500 rows, 11 columns (10 features and the target `HiringDecision`) |
+| Split | `splits/split.json`: 1,050 training, 225 validation and 225 test rows |
 | SHA-256 | `282faa349f5e6a817c347209502be41212d2eb2b4985bfd5c45ce3308221f68a` |
 
 The data is synthetic. It was generated for educational purposes and does not describe real candidates or a real company.

@@ -3,20 +3,20 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>RekrutIn</title>
+    <title>Data kandidat | RekrutIn</title>
     <script src="vendor/tailwind-4.3.5.js"></script>
-    <script src="app.js" type="module"></script>
+    <script src="form.js" type="module"></script>
   </head>
   <body class="min-h-dvh bg-white font-sans text-base text-black antialiased">
     <header class="border-b border-black">
-      <div class="mx-auto max-w-6xl px-4 py-5 sm:px-8">
+      <div class="mx-auto max-w-3xl px-4 py-5 sm:px-8">
         <p class="text-2xl font-bold">RekrutIn</p>
         <p class="text-sm text-neutral-600">Rekomendasi keputusan rekrutmen berbasis machine learning</p>
       </div>
     </header>
 
-    <main class="mx-auto grid max-w-6xl items-start gap-10 px-4 py-8 sm:px-8 lg:grid-cols-[minmax(0,1fr)_24rem]">
-      <form id="candidate" class="grid gap-10" novalidate>
+    <main class="mx-auto max-w-3xl px-4 py-8 sm:px-8">
+      <form id="candidate" class="grid gap-10" autocomplete="off" novalidate>
         <div>
           <h1 class="text-3xl font-bold">Data kandidat</h1>
           <p class="mt-2 text-neutral-600">Semua kolom wajib diisi.</p>
@@ -30,15 +30,10 @@
           <button type="reset" class="min-h-11 cursor-pointer border border-black bg-white px-6 font-semibold text-black hover:bg-neutral-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black">Atur ulang</button>
         </div>
       </form>
-
-      <section id="result" class="border border-black p-6 lg:sticky lg:top-6" aria-live="polite" aria-labelledby="result-title">
-        <h2 id="result-title" class="text-2xl font-bold outline-none" tabindex="-1">Rekomendasi</h2>
-        <div id="result-body" class="mt-4"></div>
-      </section>
     </main>
 
     <footer class="border-t border-neutral-300">
-      <div class="mx-auto max-w-6xl px-4 py-5 text-xs text-neutral-600 sm:px-8">
+      <div class="mx-auto max-w-3xl px-4 py-5 text-xs text-neutral-600 sm:px-8">
         <p>Data: Predicting Hiring Decisions in Recruitment Data, Rabie El Kharoua, Kaggle, CC BY 4.0. Model dilatih dengan data sintetis.</p>
         <p class="mt-1">Proyek mata kuliah Machine Learning, Universitas Ciputra Surabaya.</p>
       </div>

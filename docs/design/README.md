@@ -1,6 +1,6 @@
 # Page design
 
-RekrutIn has one page: a form on the left and the recommendation on the right. On a phone they are stacked. It is plain HTML with Tailwind CSS, in black and white.
+RekrutIn has two pages: a form for the candidate's data, and a page that shows only the result. They are plain HTML with Tailwind CSS, in black and white.
 
 ## Try the prototype
 
@@ -12,11 +12,22 @@ uv run python -m http.server 8080 --bind 127.0.0.1
 
 Then open http://127.0.0.1:8080/docs/design/prototype/.
 
-The form and its checks work. The recommendation is a fixed example and the page says so, because the prototype has no model behind it.
+The form and its checks work. The recommendation is a fixed example and the result page says so, because the prototype has no model behind it.
 
 | Result | Invalid values | Phone |
 |---|---|---|
-| ![The form with an example recommendation](screenshots/result.png) | ![The form listing three values to correct](screenshots/errors.png) | ![The form on a phone](screenshots/phone.png) |
+| ![The result page with an example recommendation](screenshots/result.png) | ![The form listing three values to correct](screenshots/errors.png) | ![The result page on a phone](screenshots/phone.png) |
+
+## From the form to the result
+
+1. The recruiter fills in the form and presses Prediksi.
+2. If every value is allowed and the server answers, the browser opens the result page. Otherwise it stays on the form and says what is wrong.
+3. The result page shows, from top to bottom: the recommendation, the probability against the threshold, the three biggest factors, the note that a person decides, the data that was entered, and the model version.
+4. "Ubah data" goes back to the form with the values still filled in. "Kandidat baru" opens an empty form.
+
+The recommendation is one of two values, "Direkomendasikan" or "Tidak direkomendasikan", so it is the largest text on the page. The probability is smaller and explains where it came from.
+
+The data moves between the pages in the browser tab's own session storage. It is never part of the page address, and "Kandidat baru", "Atur ulang" or closing the tab clears it.
 
 ## Rules
 
@@ -24,7 +35,7 @@ The form and its checks work. The recommendation is a fixed example and the page
 2. **The instruction comes before the field.** Above every field: its name, what to enter, and the values that are allowed.
 3. **A dropdown for fixed values.** Categories, and whole numbers with at most five possible values, are dropdowns. Each option says what it means, such as "Agresif: merekrut cepat dan aktif mencari kandidat".
 4. **A recommendation, not a verdict.** Both results look equally calm. The note that a person decides is always visible.
-5. **Never by look alone.** An error has a thick border, a mark and a sentence. A result has a symbol and words.
+5. **Never by look alone.** An error has a thick border, a mark and a sentence. A result is written in words.
 
 ## Handling wrong values
 
@@ -35,8 +46,9 @@ The names, instructions, limits and options all come from `shared/features.json`
 | A field is left with a wrong value | Shows the message under that field |
 | A wrong value is being corrected | Updates the message while typing |
 | Prediksi is pressed with wrong values | Lists every problem at the top with a link to each field, and sends nothing |
-| The server does not answer | Says so in the result panel; the form keeps its values |
+| The server does not answer | Says so above the form and stays there; the form keeps its values |
 | The form cannot be loaded | Says so and disables Prediksi |
+| The result page is opened without a result | Asks for the form to be filled in first, with a link to it |
 
 | Problem | Message |
 |---|---|

@@ -3,28 +3,28 @@
     {
       "name": "Age",
       "key": "age",
-      "label": "Usia",
-      "hint": "Isi umur kandidat saat ini.",
+      "label": "Age",
+      "hint": "Enter the candidate's current age.",
       "type": "integer",
       "min": 20,
       "max": 50,
-      "unit": "tahun",
+      "unit": "years",
       "step": 1
     },
     {
       "name": "Gender",
       "key": "gender",
-      "label": "Jenis kelamin",
-      "hint": "Pilih jenis kelamin kandidat.",
+      "label": "Gender",
+      "hint": "Choose the candidate's gender.",
       "type": "binary",
       "categories": [
         {
           "value": 0,
-          "label": "Laki-laki"
+          "label": "Male"
         },
         {
           "value": 1,
-          "label": "Perempuan"
+          "label": "Female"
         }
       ],
       "labelsConfirmed": true
@@ -32,29 +32,29 @@
     {
       "name": "EducationLevel",
       "key": "educationLevel",
-      "label": "Tingkat pendidikan",
-      "hint": "Pilih pendidikan tertinggi yang sudah selesai.",
+      "label": "Education level",
+      "hint": "Choose the highest level completed.",
       "type": "category",
       "categories": [
         {
           "value": 1,
-          "label": "Sarjana (tipe 1)",
-          "description": "lulusan S1, kode 1 pada data"
+          "label": "Bachelor's (type 1)",
+          "description": "undergraduate degree, coded 1 in the data"
         },
         {
           "value": 2,
-          "label": "Sarjana (tipe 2)",
-          "description": "lulusan S1, kode 2 pada data"
+          "label": "Bachelor's (type 2)",
+          "description": "undergraduate degree, coded 2 in the data"
         },
         {
           "value": 3,
-          "label": "Magister",
-          "description": "lulusan S2"
+          "label": "Master's",
+          "description": "postgraduate degree"
         },
         {
           "value": 4,
-          "label": "Doktor",
-          "description": "lulusan S3"
+          "label": "PhD",
+          "description": "doctoral degree"
         }
       ],
       "labelsConfirmed": true
@@ -62,30 +62,30 @@
     {
       "name": "ExperienceYears",
       "key": "experienceYears",
-      "label": "Lama pengalaman (tahun)",
-      "hint": "Isi total lama pengalaman kerja.",
+      "label": "Years of experience",
+      "hint": "Enter the total years of work experience.",
       "type": "integer",
       "min": 0,
       "max": 15,
-      "unit": "tahun",
+      "unit": "years",
       "step": 1
     },
     {
       "name": "PreviousCompanies",
       "key": "previousCompanies",
-      "label": "Jumlah perusahaan sebelumnya",
-      "hint": "Pilih jumlah tempat kerja kandidat sebelumnya.",
+      "label": "Number of previous companies",
+      "hint": "Choose how many past employers.",
       "type": "integer",
       "min": 1,
       "max": 5,
-      "unit": "perusahaan",
+      "unit": "companies",
       "step": 1
     },
     {
       "name": "DistanceFromCompany",
       "key": "distanceFromCompany",
-      "label": "Jarak ke perusahaan (km)",
-      "hint": "Isi jarak dari rumah kandidat ke perusahaan.",
+      "label": "Distance from company",
+      "hint": "Enter the distance from home to the company.",
       "type": "float",
       "min": 1,
       "max": 51,
@@ -95,8 +95,8 @@
     {
       "name": "InterviewScore",
       "key": "interviewScore",
-      "label": "Skor wawancara",
-      "hint": "Isi nilai yang diberikan pewawancara.",
+      "label": "Interview score",
+      "hint": "Enter the score given by the interviewer.",
       "type": "integer",
       "min": 0,
       "max": 100,
@@ -106,8 +106,8 @@
     {
       "name": "SkillScore",
       "key": "skillScore",
-      "label": "Skor keterampilan",
-      "hint": "Isi nilai tes keterampilan teknis.",
+      "label": "Skill score",
+      "hint": "Enter the technical skill test score.",
       "type": "integer",
       "min": 0,
       "max": 100,
@@ -117,8 +117,8 @@
     {
       "name": "PersonalityScore",
       "key": "personalityScore",
-      "label": "Skor kepribadian",
-      "hint": "Isi nilai tes kepribadian.",
+      "label": "Personality score",
+      "hint": "Enter the personality test score.",
       "type": "integer",
       "min": 0,
       "max": 100,
@@ -128,24 +128,24 @@
     {
       "name": "RecruitmentStrategy",
       "key": "recruitmentStrategy",
-      "label": "Strategi rekrutmen",
-      "hint": "Pilih strategi yang dipakai tim perekrut.",
+      "label": "Recruitment strategy",
+      "hint": "Choose the strategy the hiring team uses.",
       "type": "category",
       "categories": [
         {
           "value": 1,
-          "label": "Agresif",
-          "description": "merekrut cepat dan aktif mencari kandidat"
+          "label": "Aggressive",
+          "description": "hires quickly and actively looks for candidates"
         },
         {
           "value": 2,
-          "label": "Moderat",
-          "description": "merekrut dengan laju sedang"
+          "label": "Moderate",
+          "description": "hires at a steady pace"
         },
         {
           "value": 3,
-          "label": "Konservatif",
-          "description": "merekrut hati-hati dan sangat selektif"
+          "label": "Conservative",
+          "description": "hires carefully and very selectively"
         }
       ],
       "labelsConfirmed": true

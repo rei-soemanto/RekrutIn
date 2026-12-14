@@ -13,13 +13,14 @@ const predictButton = document.querySelector("#predict");
 let features = new Map();
 
 function allowed(feature) {
-  const kind = feature.type === "integer" ? "angka bulat" : "angka (boleh desimal)";
+  const kind = feature.type === "integer" ? "whole number" : "number";
   const unit = feature.unit ? ` ${feature.unit}` : "";
-  return `${kind} dari ${number(feature.min)} sampai ${number(feature.max)}${unit}`;
+  const decimals = feature.type === "float" ? ", decimals allowed" : "";
+  return `${kind} from ${number(feature.min)} to ${number(feature.max)}${unit}${decimals}`;
 }
 
 function permitted(feature) {
-  if (options(feature)) return "Pilih salah satu dari daftar.";
+  if (options(feature)) return "Choose one from the list.";
   const range = allowed(feature);
   return `${range[0].toUpperCase()}${range.slice(1)}.`;
 }
@@ -27,15 +28,15 @@ function permitted(feature) {
 function problemWith(feature, control) {
   const { validity } = control;
   if (options(feature)) {
-    return validity.valueMissing ? `${feature.label} belum dipilih. Pilih salah satu dari daftar.` : "";
+    return validity.valueMissing ? `${feature.label} is not selected. Choose one from the list.` : "";
   }
-  const advice = `Isi ${allowed(feature)}.`;
-  if (validity.badInput) return `${feature.label} harus berupa angka. ${advice}`;
-  if (validity.valueMissing) return `${feature.label} belum diisi. ${advice}`;
-  if (validity.rangeUnderflow) return `${feature.label} terlalu kecil. ${advice}`;
-  if (validity.rangeOverflow) return `${feature.label} terlalu besar. ${advice}`;
+  const advice = `Enter a ${allowed(feature)}.`;
+  if (validity.badInput) return `${feature.label} must be a number. ${advice}`;
+  if (validity.valueMissing) return `${feature.label} is empty. ${advice}`;
+  if (validity.rangeUnderflow) return `${feature.label} is too low. ${advice}`;
+  if (validity.rangeOverflow) return `${feature.label} is too high. ${advice}`;
   if (feature.type === "integer" && !Number.isInteger(control.valueAsNumber)) {
-    return `${feature.label} harus angka bulat, tanpa koma. ${advice}`;
+    return `${feature.label} must be a whole number, without decimals. ${advice}`;
   }
   return "";
 }
@@ -71,7 +72,7 @@ function buildControl(feature) {
       autocomplete: "off",
     });
   }
-  const placeholder = element("option", { value: "", disabled: "", selected: "" }, "Pilih…");
+  const placeholder = element("option", { value: "", disabled: "", selected: "" }, "Choose…");
   const items = choices.map(({ value, text }) => element("option", { value }, text));
   return element("select", shared, placeholder, ...items);
 }
@@ -146,7 +147,7 @@ function showProblems(found) {
     return element("li", {}, link);
   });
   showAlert(
-    `Ada ${found.length} isian yang perlu diperbaiki`,
+    found.length === 1 ? "1 field needs correcting" : `${found.length} fields need correcting`,
     element("ul", { class: "mt-3 grid list-disc gap-2 pl-5 text-sm" }, ...links),
   );
 }
@@ -159,7 +160,7 @@ async function requestPrediction(candidate) {
 
 async function predict() {
   predictButton.disabled = true;
-  predictButton.textContent = "Memprediksi…";
+  predictButton.textContent = "Predicting…";
   try {
     const candidate = readForm();
     forget(RESULT);
@@ -167,10 +168,10 @@ async function predict() {
     remember(RESULT, await requestPrediction(candidate));
     location.assign(RESULT_PAGE);
   } catch {
-    showFailure("Prediksi gagal", "Server tidak menjawab. Tunggu sebentar lalu tekan Prediksi lagi.");
+    showFailure("Prediction failed", "The server did not respond. Wait a moment, then press Predict again.");
   } finally {
     predictButton.disabled = false;
-    predictButton.textContent = "Prediksi";
+    predictButton.textContent = "Predict";
   }
 }
 
@@ -199,5 +200,5 @@ try {
   fillForm(recall(CANDIDATE));
 } catch {
   predictButton.disabled = true;
-  showFailure("Formulir gagal dimuat", "Muat ulang halaman ini. Jika masih gagal, periksa apakah server sudah berjalan.");
+  showFailure("The form could not be loaded", "Reload this page. If it still fails, check that the server is running.");
 }

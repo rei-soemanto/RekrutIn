@@ -46,7 +46,7 @@ def test_response_always_carries_the_recommendation_note() -> None:
 
     assert "note" in response["required"]
     assert response["properties"]["note"]["const"] == (
-        "Hasil ini rekomendasi untuk membantu perekrut. "
-        "Keputusan akhir tetap di tangan manusia. "
-        "Model dilatih dengan data sintetis."
+        "This result is a recommendation to support the recruiter. "
+        "The final decision stays with a person. "
+        "The model was trained on synthetic data."
     )

@@ -20,20 +20,20 @@ The form and its checks work. The recommendation is a fixed example and the resu
 
 ## From the form to the result
 
-1. The recruiter fills in the form and presses Prediksi.
+1. The recruiter fills in the form and presses Predict.
 2. If every value is allowed and the server answers, the browser opens the result page. Otherwise it stays on the form and says what is wrong.
 3. The result page shows, from top to bottom: the recommendation, the probability against the threshold, the three biggest factors, the note that a person decides, the data that was entered, and the model version.
-4. "Ubah data" goes back to the form with the values still filled in. "Kandidat baru" opens an empty form.
+4. "Edit details" goes back to the form with the values still filled in. "New candidate" opens an empty form.
 
-The recommendation is one of two values, "Direkomendasikan" or "Tidak direkomendasikan", so it is the largest text on the page. The probability is smaller and explains where it came from.
+The recommendation is one of two values, "Recommended" or "Not recommended", so it is the largest text on the page. The probability is smaller and explains where it came from.
 
-The data moves between the pages in the browser tab's own session storage. It is never part of the page address, and "Kandidat baru", "Atur ulang" or closing the tab clears it.
+The data moves between the pages in the browser tab's own session storage. It is never part of the page address, and "New candidate", "Reset" or closing the tab clears it.
 
 ## Rules
 
 1. **Black and white only.** Black text and lines on white, with grey for helper text and thin dividers. No other colours, gradients or shadows.
 2. **The instruction comes before the field.** Above every field: its name, what to enter, and the values that are allowed.
-3. **A dropdown for fixed values.** Categories, and whole numbers with at most five possible values, are dropdowns. Each option says what it means, such as "Agresif: merekrut cepat dan aktif mencari kandidat".
+3. **A dropdown for fixed values.** Categories, and whole numbers with at most five possible values, are dropdowns. Each option says what it means, such as "Aggressive: hires quickly and actively looks for candidates".
 4. **A recommendation, not a verdict.** Both results look equally calm. The note that a person decides is always visible.
 5. **Never by look alone.** An error has a thick border, a mark and a sentence. A result is written in words.
 
@@ -45,30 +45,30 @@ The names, instructions, limits and options all come from `shared/features.json`
 |---|---|
 | A field is left with a wrong value | Shows the message under that field |
 | A wrong value is being corrected | Updates the message while typing |
-| Prediksi is pressed with wrong values | Lists every problem at the top with a link to each field, and sends nothing |
+| Predict is pressed with wrong values | Lists every problem at the top with a link to each field, and sends nothing |
 | The server does not answer | Says so above the form and stays there; the form keeps its values |
-| The form cannot be loaded | Says so and disables Prediksi |
+| The form cannot be loaded | Says so and disables Predict |
 | The result page is opened without a result | Asks for the form to be filled in first, with a link to it |
 
 | Problem | Message |
 |---|---|
-| Empty | Usia belum diisi. Isi angka bulat dari 20 sampai 50 tahun. |
-| Too low | Usia terlalu kecil. Isi angka bulat dari 20 sampai 50 tahun. |
-| Too high | Skor wawancara terlalu besar. Isi angka bulat dari 0 sampai 100. |
-| Not a whole number | Usia harus angka bulat, tanpa koma. Isi angka bulat dari 20 sampai 50 tahun. |
-| Not a number | Usia harus berupa angka. Isi angka bulat dari 20 sampai 50 tahun. |
-| Nothing chosen | Tingkat pendidikan belum dipilih. Pilih salah satu dari daftar. |
+| Empty | Age is empty. Enter a whole number from 20 to 50 years. |
+| Too low | Age is too low. Enter a whole number from 20 to 50 years. |
+| Too high | Interview score is too high. Enter a whole number from 0 to 100. |
+| Not a whole number | Age must be a whole number, without decimals. Enter a whole number from 20 to 50 years. |
+| Not a number | Age must be a number. Enter a whole number from 20 to 50 years. |
+| Nothing chosen | Education level is not selected. Choose one from the list. |
 
 | Field | Allowed values |
 |---|---|
-| Usia | 20 to 50, whole years |
-| Jenis kelamin | Two options |
-| Tingkat pendidikan | Four options |
-| Lama pengalaman | 0 to 15, whole years |
-| Jumlah perusahaan sebelumnya | 1 to 5 |
-| Jarak ke perusahaan | 1 to 51 km, decimals allowed |
-| Skor wawancara, keterampilan, kepribadian | 0 to 100, whole numbers |
-| Strategi rekrutmen | Three options |
+| Age | 20 to 50, whole years |
+| Gender | Two options |
+| Education level | Four options |
+| Years of experience | 0 to 15, whole years |
+| Number of previous companies | 1 to 5 |
+| Distance from company | 1 to 51 km, decimals allowed |
+| Interview, skill and personality scores | 0 to 100, whole numbers |
+| Recruitment strategy | Three options |
 
 The Kaggle data card names the recruitment strategies but does not define them. The short explanations in the dropdown are ours and describe the everyday meaning of each word.
 

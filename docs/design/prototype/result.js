@@ -1,11 +1,11 @@
-import { CANDIDATE, GROUPS, RESULT, element, forget, isNumeric, loadFeatures, number, options, recall, warning } from "./shared.js";
+import { CANDIDATE, GROUPS, RESULT, element, forget, isNumeric, loadFeatures, measured, number, options, recall, warning } from "./shared.js";
 
 const FORM_PAGE = "index.html";
 
 const DIRECTIONS = {
-  raises: ["↑", "menaikkan peluang"],
-  lowers: ["↓", "menurunkan peluang"],
-  none: ["–", "tidak mengubah peluang"],
+  raises: ["↑", "raises the probability"],
+  lowers: ["↓", "lowers the probability"],
+  none: ["–", "does not change the probability"],
 };
 
 const BUTTON =
@@ -22,7 +22,7 @@ function formLink(text, look, onClick = () => {}) {
 function shown(feature, value) {
   if (!isNumeric(feature)) return feature.categories.find((item) => item.value === value)?.label ?? number(value);
   const choice = options(feature)?.find((item) => item.value === value);
-  return choice?.text ?? `${number(value)}${feature.unit ? ` ${feature.unit}` : ""}`;
+  return choice?.text ?? measured(feature, value);
 }
 
 function probabilityBar(probability, threshold) {
@@ -37,7 +37,7 @@ function probabilityBar(probability, threshold) {
     element(
       "span",
       { class: "absolute -top-7 -translate-x-1/2 text-xs whitespace-nowrap", style: `left: ${threshold * 100}%` },
-      `ambang ${number(threshold, 2)}`,
+      `threshold ${number(threshold, 2)}`,
     ),
   );
 }
@@ -72,36 +72,36 @@ function entered(features, candidate) {
 function showResult(features, candidate, result) {
   const { probability, threshold, topFeatures, note, model } = result;
   const hired = result.label === "hired";
-  const side = { 1: "di atas", 0: "sama dengan", [-1]: "di bawah" }[Math.sign(probability - threshold)];
+  const side = { 1: "above", 0: "equal to", [-1]: "below" }[Math.sign(probability - threshold)];
   const digits = probability !== threshold && number(probability, 2) === number(threshold, 2) ? 4 : 2;
   page.replaceChildren(
     element(
       "p",
       { class: "mb-8 border border-dashed border-black p-3 text-sm font-semibold" },
-      "Contoh tampilan. Hasil ini tidak dihitung dari isian Anda.",
+      "Example only. This result is not calculated from your entries.",
     ),
-    element("p", { class: "text-neutral-600" }, "Rekomendasi"),
+    element("p", { class: "text-neutral-600" }, "Result"),
     element(
       "h1",
       { class: "mt-1 text-4xl font-bold sm:text-5xl" },
-      hired ? "Direkomendasikan" : "Tidak direkomendasikan",
+      hired ? "Recommended" : "Not recommended",
     ),
     element(
       "p",
       { class: "mt-4" },
-      `Peluang diterima ${number(probability, digits)}, ${side} ambang ${number(threshold, digits)}.`,
+      `Probability of being hired: ${number(probability, digits)}, ${side} the threshold of ${number(threshold, digits)}.`,
     ),
     probabilityBar(probability, threshold),
-    element("h2", { class: "mt-10 mb-3 text-lg font-bold" }, "Tiga faktor terbesar"),
+    element("h2", { class: "mt-10 mb-3 text-lg font-bold" }, "Top three factors"),
     element("ul", {}, ...topFeatures.map((item) => reason(features.get(item.feature), item))),
     element("p", { class: "border-y border-black py-4 text-sm" }, note),
     element(
       "div",
       { class: "mt-8 flex flex-wrap gap-3" },
-      formLink("Ubah data", "bg-black text-white hover:bg-neutral-800"),
-      formLink("Kandidat baru", "bg-white text-black hover:bg-neutral-100", () => forget(CANDIDATE, RESULT)),
+      formLink("Edit details", "bg-black text-white hover:bg-neutral-800"),
+      formLink("New candidate", "bg-white text-black hover:bg-neutral-100", () => forget(CANDIDATE, RESULT)),
     ),
-    element("h2", { class: "mt-10 text-lg font-bold" }, "Data yang diisi"),
+    element("h2", { class: "mt-10 text-lg font-bold" }, "Details entered"),
     entered(features, candidate),
     element(
       "p",
@@ -115,7 +115,7 @@ function showMessage(title, advice) {
   page.replaceChildren(
     element("h1", { class: "text-3xl font-bold" }, ...title),
     element("p", { class: "mt-3 mb-6 text-neutral-600" }, advice),
-    formLink("Isi data kandidat", "bg-black text-white hover:bg-neutral-800"),
+    formLink("Enter candidate details", "bg-black text-white hover:bg-neutral-800"),
   );
 }
 
@@ -123,7 +123,7 @@ try {
   const candidate = recall(CANDIDATE);
   const result = recall(RESULT);
   if (candidate && result) showResult(await loadFeatures(), candidate, result);
-  else showMessage(["Belum ada hasil"], "Isi data kandidat dulu, lalu tekan Prediksi.");
+  else showMessage(["No result yet"], "Enter the candidate's details first, then press Predict.");
 } catch {
-  showMessage(warning("Hasil gagal ditampilkan"), "Kembali ke formulir lalu tekan Prediksi lagi.");
+  showMessage(warning("The result could not be shown"), "Go back to the form and press Predict again.");
 }

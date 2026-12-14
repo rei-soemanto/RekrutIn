@@ -3,11 +3,13 @@ const MOST_OPTIONS_FROM_A_RANGE = 5;
 const CANDIDATE = "rekrutin.candidate";
 const RESULT = "rekrutin.result";
 
+const SINGULAR = { years: "year", companies: "company" };
+
 const GROUPS = [
-  ["Profil kandidat", ["age", "gender", "educationLevel"]],
-  ["Pengalaman", ["experienceYears", "previousCompanies", "distanceFromCompany"]],
-  ["Skor penilaian", ["interviewScore", "skillScore", "personalityScore"]],
-  ["Rekrutmen", ["recruitmentStrategy"]],
+  ["Candidate profile", ["age", "gender", "educationLevel"]],
+  ["Experience", ["experienceYears", "previousCompanies", "distanceFromCompany"]],
+  ["Assessment scores", ["interviewScore", "skillScore", "personalityScore"]],
+  ["Recruitment", ["recruitmentStrategy"]],
 ];
 
 function element(tag, attributes = {}, ...children) {
@@ -29,7 +31,12 @@ function warning(text) {
 }
 
 function number(value, digits) {
-  return value.toLocaleString("id-ID", { minimumFractionDigits: digits, maximumFractionDigits: digits ?? 2 });
+  return value.toLocaleString("en-US", { minimumFractionDigits: digits, maximumFractionDigits: digits ?? 2 });
+}
+
+function measured(feature, value) {
+  const unit = value === 1 ? (SINGULAR[feature.unit] ?? feature.unit) : feature.unit;
+  return unit ? `${number(value)} ${unit}` : number(value);
 }
 
 function isNumeric(feature) {
@@ -47,7 +54,7 @@ function options(feature) {
   if (feature.type !== "integer" || count > MOST_OPTIONS_FROM_A_RANGE) return null;
   return Array.from({ length: count }, (_, step) => ({
     value: feature.min + step,
-    text: `${feature.min + step} ${feature.unit ?? ""}`.trim(),
+    text: measured(feature, feature.min + step),
   }));
 }
 
@@ -74,4 +81,4 @@ function forget(...names) {
   names.forEach((name) => sessionStorage.removeItem(name));
 }
 
-export { CANDIDATE, GROUPS, RESULT, element, forget, isNumeric, loadFeatures, number, options, readJson, recall, remember, warning };
+export { CANDIDATE, GROUPS, RESULT, element, forget, isNumeric, loadFeatures, measured, number, options, readJson, recall, remember, warning };

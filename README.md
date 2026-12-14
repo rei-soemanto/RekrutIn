@@ -39,7 +39,7 @@ Built for the Machine Learning course at Universitas Ciputra Surabaya. Supports 
 ```bash
 uv sync
 uv run nbstripout --install                                            # once per clone, clears notebook outputs on commit
-uv run mlflow ui --backend-store-uri sqlite:///mlflow.db --port 5000   # http://localhost:5000
+uv run mlflow ui --backend-store-uri sqlite:///mlflow.db --port 5050   # http://127.0.0.1:5050
 uv run jupyter lab notebooks/rekrutin.ipynb                            # run the experiments
 uv run uvicorn app.main:app --reload --port 8000                       # http://localhost:8000
 
@@ -63,7 +63,7 @@ The MLflow store (`mlflow.db`, `mlartifacts/`, `mlruns/`), prediction logs, note
 | Feature definitions and API contract | Done |
 | Data validation and exploration | In progress |
 | Stratified split | Done |
-| MLflow tracking | Not started |
+| MLflow tracking | Done |
 | Preprocessing pipeline | Not started |
 | Baseline models | Not started |
 | Model tuning | Not started |
@@ -84,9 +84,10 @@ The MLflow store (`mlflow.db`, `mlartifacts/`, `mlruns/`), prediction logs, note
 - The dataset is in the repository with its source and licence, and one function checks it against the feature definitions and lists every problem it finds without changing the data.
 - A data report can be generated with the class balance, the share of candidates hired for each feature and the correlations.
 - The data is split once into 1,050 training, 225 validation and 225 test rows with the same share of hired candidates in each, and every run loads that same split.
+- The notebook connects to MLflow, checks and explores the data, and logs the data report as the first tracked run. [A guide](docs/mlflow.md) explains how to find, read and compare runs.
 
 ## Contributors
 
 | Name | What they built |
 |---|---|
-| Rei Putra Soemanto | The project setup, the test setup with a generated sample, the automatic checks on every pull request, the feature definitions, settings and prediction format that the notebook and the app share, the dataset checks, the generated data report with its charts, and the fixed training, validation and test split |
+| Rei Putra Soemanto | The project setup, the test setup with a generated sample, the automatic checks on every pull request, the feature definitions, settings and prediction format that the notebook and the app share, the dataset checks, the generated data report with its charts, the fixed training, validation and test split, and the MLflow tracking with the notebook's setup and data sections and a guide to reading the runs |

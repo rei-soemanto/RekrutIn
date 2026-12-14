@@ -1,0 +1,93 @@
+import re
+from pathlib import Path
+from urllib.error import URLError
+from urllib.request import urlopen
+
+import mlflow
+import pandas as pd
+import sklearn
+import xgboost
+from matplotlib.figure import Figure
+from mlflow.models import infer_signature
+from sklearn.pipeline import Pipeline
+
+from rekrutin.config import load_config
+from rekrutin.data import file_hash
+
+MODEL_NAME = "model"
+NAME_PART = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
+START_COMMAND = "uv run mlflow ui --backend-store-uri sqlite:///mlflow.db --port 5050"
+
+
+def connect(tracking_uri: str | None = None) -> None:
+    settings = load_config().mlflow
+    uri = tracking_uri or settings.tracking_uri
+    if uri.startswith("http"):
+        _check_server(uri)
+    mlflow.set_tracking_uri(uri)
+    mlflow.set_experiment(settings.experiment)
+
+
+def start_run(stage: str, model: str, variant: str, owner: str) -> mlflow.ActiveRun:
+    for part in (stage, model, variant):
+        if not NAME_PART.fullmatch(part):
+            raise ValueError(f"{part!r} must use lowercase letters, numbers and hyphens")
+    return mlflow.start_run(
+        run_name=f"{stage}-{model}-{variant}",
+        tags={
+            "stage": stage,
+            "model": model,
+            "variant": variant,
+            "owner": owner,
+            "data_version": file_hash()[:12],
+            "split_seed": str(load_config().seed),
+        },
+    )
+
+
+def log_params(params: dict[str, object]) -> None:
+    mlflow.log_params(params)
+
+
+def log_metrics(metrics: dict[str, float], prefix: str) -> None:
+    mlflow.log_metrics({f"{prefix}_{name}": float(value) for name, value in metrics.items()})
+
+
+def log_figures(figures: dict[str, Figure]) -> None:
+    for name, figure in figures.items():
+        mlflow.log_figure(figure, f"charts/{name}.png")
+
+
+def log_files(paths: list[Path], folder: str) -> None:
+    for path in paths:
+        mlflow.log_artifact(str(path), folder)
+
+
+def log_model(pipeline: Pipeline, X_example: pd.DataFrame) -> None:
+    mlflow.sklearn.log_model(
+        pipeline,
+        name=MODEL_NAME,
+        serialization_format="pickle",
+        signature=infer_signature(X_example, pipeline.predict(X_example)),
+        input_example=X_example.head(3),
+        pip_requirements=[
+            f"scikit-learn=={sklearn.__version__}",
+            f"xgboost=={xgboost.__version__}",
+            f"pandas=={pd.__version__}",
+        ],
+    )
+
+
+def register(run_id: str) -> str:
+    registered_name = load_config().mlflow.registered_model
+    return str(mlflow.register_model(f"runs:/{run_id}/{MODEL_NAME}", registered_name).version)
+
+
+def _check_server(uri: str) -> None:
+    try:
+        with urlopen(f"{uri}/health", timeout=5) as response:
+            healthy = response.status == 200
+    except (URLError, OSError):
+        healthy = False
+    if not healthy:
+        raise ConnectionError(f"No MLflow server at {uri}. Start it first: {START_COMMAND}")

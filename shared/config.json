@@ -34,7 +34,7 @@
   },
   "threshold": 0.5,
   "mlflow": {
-    "trackingUri": "http://127.0.0.1:5000",
+    "trackingUri": "http://127.0.0.1:5050",
     "experiment": "rekrutin-hiring",
     "registeredModel": "RekrutIn"
   },

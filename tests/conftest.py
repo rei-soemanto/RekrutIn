@@ -1,5 +1,6 @@
 from collections.abc import Iterator
 from pathlib import Path
+from shutil import copyfile
 
 import mlflow
 import numpy as np
@@ -43,10 +44,17 @@ def sample_frame(generated_sample: pd.DataFrame) -> pd.DataFrame:
     return generated_sample.copy()
 
 
+@pytest.fixture(scope="session")
+def empty_store(tmp_path_factory: pytest.TempPathFactory) -> Path:
+    path = tmp_path_factory.mktemp("store") / "mlflow.db"
+    mlflow.MlflowClient(f"sqlite:///{path.as_posix()}").search_experiments()
+    return path
+
+
 @pytest.fixture
-def tracking_uri(tmp_path: Path) -> Iterator[str]:
+def tracking_uri(empty_store: Path, tmp_path: Path) -> Iterator[str]:
     previous = mlflow.get_tracking_uri()
-    uri = f"sqlite:///{(tmp_path / 'mlflow.db').as_posix()}"
+    uri = f"sqlite:///{copyfile(empty_store, tmp_path / 'mlflow.db').as_posix()}"
     mlflow.set_tracking_uri(uri)
     yield uri
     mlflow.set_tracking_uri(previous)

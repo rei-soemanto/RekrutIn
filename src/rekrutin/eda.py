@@ -1,5 +1,5 @@
 from itertools import pairwise
-from math import floor
+from math import inf
 from pathlib import Path
 
 import pandas as pd
@@ -138,12 +138,11 @@ def data_report(df: pd.DataFrame, folder: Path) -> list[Path]:
 def _bands(values: pd.Series, feature: Feature) -> pd.Series:
     if not feature.is_numeric or feature.max - feature.min < BANDS:
         return values
-    low = floor(min(feature.min, values.min()))
-    high = floor(max(feature.max, values.max())) + 1
-    edges = [round(low + (high - low) * step / BANDS) for step in range(BANDS + 1)]
     gap = 1 if feature.type == "integer" else 0
+    low, high = feature.min, feature.max + gap
+    edges = [round(low + (high - low) * step / BANDS) for step in range(BANDS + 1)]
     labels = [f"{start}–{end - gap}" for start, end in pairwise(edges)]
-    return pd.cut(values, edges, right=False, labels=labels)
+    return pd.cut(values, [-inf, *edges[1:-1], inf], right=False, labels=labels)
 
 
 def _style(axes: Axes, title: str) -> None:

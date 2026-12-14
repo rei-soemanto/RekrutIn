@@ -78,7 +78,7 @@
       "label": "Jarak ke perusahaan (km)",
       "type": "float",
       "min": 1,
-      "max": 50,
+      "max": 51,
       "unit": "km",
       "step": 0.1
     },

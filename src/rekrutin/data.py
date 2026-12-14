@@ -1,11 +1,22 @@
+import hashlib
+import json
 from dataclasses import dataclass
 from pathlib import Path
 
 import pandas as pd
+from sklearn.model_selection import train_test_split
 
-from rekrutin.config import PROJECT_DIR, Feature, load_features
+from rekrutin.config import (
+    PROJECT_DIR,
+    Feature,
+    SharedModel,
+    SplitRatios,
+    load_config,
+    load_features,
+)
 
 RAW_PATH = PROJECT_DIR / "data" / "raw" / "recruitment_data.csv"
+SPLIT_PATH = PROJECT_DIR / "data" / "splits" / "split.json"
 
 
 @dataclass(frozen=True)
@@ -33,8 +44,71 @@ class ValidationReport:
         )
 
 
+class Split(SharedModel):
+    seed: int
+    ratios: SplitRatios
+    data_hash: str
+    hired_share: dict[str, float]
+    train: list[int]
+    validation: list[int]
+    test: list[int]
+
+    def to_frame(self) -> pd.DataFrame:
+        parts = {"train": self.train, "validation": self.validation, "test": self.test}
+        return pd.DataFrame(
+            [(name, len(rows), self.hired_share[name]) for name, rows in parts.items()],
+            columns=["part", "rows", "hired_share"],
+        )
+
+
 def load_raw(path: Path = RAW_PATH) -> pd.DataFrame:
     return pd.read_csv(path)
+
+
+def file_hash(path: Path = RAW_PATH) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def make_split(df: pd.DataFrame, seed: int, data_hash: str) -> Split:
+    ratios = load_config().split
+    decisions = df[load_features().target.name].reset_index(drop=True)
+    validation_size = round(len(df) * ratios.validation)
+    test_size = round(len(df) * ratios.test)
+    train, held_out = train_test_split(
+        decisions, test_size=validation_size + test_size, stratify=decisions, random_state=seed
+    )
+    validation, test = train_test_split(
+        held_out, test_size=test_size, stratify=held_out, random_state=seed
+    )
+    parts = {"train": train, "validation": validation, "test": test}
+    return Split(
+        seed=seed,
+        ratios=ratios,
+        data_hash=data_hash,
+        hired_share={name: round(float(part.mean()), 4) for name, part in parts.items()},
+        **{name: sorted(part.index.tolist()) for name, part in parts.items()},
+    )
+
+
+def save_split(split: Split, path: Path = SPLIT_PATH) -> None:
+    fields = split.model_dump(by_alias=True)
+    lines = [f"  {json.dumps(name)}: {json.dumps(value)}" for name, value in fields.items()]
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("x", encoding="utf-8", newline="\n") as file:
+        file.write("{\n" + ",\n".join(lines) + "\n}\n")
+
+
+def load_split(path: Path = SPLIT_PATH, data_path: Path = RAW_PATH) -> Split:
+    split = Split.model_validate_json(path.read_text(encoding="utf-8"))
+    if split.data_hash != file_hash(data_path):
+        raise ValueError(f"{path.name} was made from a different version of {data_path.name}")
+    return split
+
+
+def X_y(df: pd.DataFrame, rows: list[int]) -> tuple[pd.DataFrame, pd.Series]:
+    definitions = load_features()
+    chosen = df.iloc[rows]
+    return chosen[definitions.names], chosen[definitions.target.name]
 
 
 def validate(df: pd.DataFrame) -> ValidationReport:

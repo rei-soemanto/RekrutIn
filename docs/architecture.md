@@ -21,6 +21,7 @@ RekrutIn has three parts that meet at the files in `shared/`:
 |---|---|
 | `shared/features.json` | The ten features in pipeline column order, and the target |
 | `shared/config.json` | Seed, split ratios, folds, parameter grids, threshold, MLflow names, fairness gap, age groups |
+| `data/splits/split.json` | The fixed training, validation and test rows |
 | `shared/schemas/prediction-request.schema.json` | What `POST /predict` accepts |
 | `shared/schemas/prediction-response.schema.json` | What `POST /predict` returns |
 
@@ -42,6 +43,10 @@ RekrutIn has three parts that meet at the files in `shared/`:
 
 `topFeatures` always has three entries, largest effect first. `effect` is the size of the change in probability, between 0 and 1. `direction` is `raises`, `lowers`, or `none` when the feature made no difference for this candidate.
 
+### The split
+
+`data/splits/split.json` was made once and never changes, so every run uses the same rows. It stores the row numbers of each part, counted from 0 in the order of the CSV file, with the seed, the ratios, the share hired in each part and the hash of the dataset. `save_split` refuses to overwrite it, and `load_split` stops if the dataset file has changed since the split was made.
+
 ## Functions between the modules
 
 These signatures are the agreement between the modules. Capitalised return types such as `Split` are small typed classes defined in the module that returns them.
@@ -51,8 +56,10 @@ These signatures are the agreement between the modules. Capitalised return types
 ```python
 load_raw(path: Path = RAW_PATH) -> DataFrame
 validate(df: DataFrame) -> ValidationReport
-make_split(df: DataFrame, seed: int) -> Split
-load_split() -> Split
+file_hash(path: Path = RAW_PATH) -> str
+make_split(df: DataFrame, seed: int, data_hash: str) -> Split
+save_split(split: Split, path: Path = SPLIT_PATH) -> None
+load_split(path: Path = SPLIT_PATH, data_path: Path = RAW_PATH) -> Split
 X_y(df: DataFrame, rows: list[int]) -> tuple[DataFrame, Series]
 ```
 

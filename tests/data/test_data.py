@@ -21,12 +21,8 @@ def test_dataset_file_is_the_one_described_in_the_readme() -> None:
     assert digest in (PROJECT_DIR / "data" / "README.md").read_text(encoding="utf-8")
 
 
-def test_only_the_known_distances_are_outside_the_documented_ranges() -> None:
-    report = validate(load_raw())
-
-    assert [(issue.check, issue.column, len(issue.rows)) for issue in report.issues] == [
-        ("out of range", "DistanceFromCompany", 34)
-    ]
+def test_dataset_has_no_issues() -> None:
+    assert validate(load_raw()).is_clean
 
 
 def test_clean_rows_have_no_issues(sample_frame: pd.DataFrame) -> None:
@@ -44,6 +40,7 @@ def test_clean_rows_have_no_issues(sample_frame: pd.DataFrame) -> None:
         ("Age", 30.5, "wrong type"),
         ("SkillScore", "high", "wrong type"),
         ("InterviewScore", 101, "out of range"),
+        ("DistanceFromCompany", 51.1, "out of range"),
         ("DistanceFromCompany", float("inf"), "out of range"),
         ("EducationLevel", 5, "unknown category"),
         ("Gender", 2, "unknown category"),

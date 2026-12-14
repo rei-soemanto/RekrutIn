@@ -16,7 +16,7 @@ The data is synthetic. It was generated for educational purposes and does not de
 
 ## Columns
 
-The meanings and ranges below come from the Kaggle data card. The code reads them from `shared/features.json`.
+The meanings and ranges below come from the Kaggle data card, except for the distance (see below). The code reads them from `shared/features.json`.
 
 | Column | Values |
 |---|---|
@@ -25,7 +25,7 @@ The meanings and ranges below come from the Kaggle data card. The code reads the
 | `EducationLevel` | 1 bachelor's (type 1), 2 bachelor's (type 2), 3 master's, 4 PhD |
 | `ExperienceYears` | 0 to 15 years |
 | `PreviousCompanies` | 1 to 5 companies |
-| `DistanceFromCompany` | 1 to 50 km |
+| `DistanceFromCompany` | 1 to 51 km |
 | `InterviewScore` | 0 to 100 |
 | `SkillScore` | 0 to 100 |
 | `PersonalityScore` | 0 to 100 |
@@ -36,4 +36,4 @@ The data card does not explain how the two types of bachelor's degree differ.
 
 ## Known difference from the data card
 
-34 rows have a `DistanceFromCompany` above the documented maximum of 50 km; the largest is 50.99 km. `data.validate` reports these rows and keeps them in the dataset.
+The data card gives a range of 1 to 50 km for `DistanceFromCompany`, but 34 rows are above 50 km; the largest is 50.99 km. RekrutIn uses a maximum of 51 km, so the model, the API and the form all accept the values that are in the data.

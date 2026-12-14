@@ -30,7 +30,7 @@ RekrutIn has three parts that meet at the files in `shared/`:
 
 - `name` is the dataset column and `key` is the field name in the API.
 - A numeric feature has `min`, `max`, `unit` and `step`. A binary or category feature has `categories`.
-- `labelsConfirmed` is `false` until the meaning of the codes has been checked on the Kaggle data card.
+- `labelsConfirmed` is `true` once the meaning of the codes has been checked on the Kaggle data card.
 - `step` only guides the form. The API accepts any number inside the range for a `float` feature.
 
 ### Settings
@@ -49,7 +49,7 @@ These signatures are the agreement between the modules. Capitalised return types
 ### `data.py`
 
 ```python
-load_raw() -> DataFrame
+load_raw(path: Path = RAW_PATH) -> DataFrame
 validate(df: DataFrame) -> ValidationReport
 make_split(df: DataFrame, seed: int) -> Split
 load_split() -> Split
@@ -61,7 +61,8 @@ X_y(df: DataFrame, rows: list[int]) -> tuple[DataFrame, Series]
 ```python
 class_balance(df: DataFrame) -> DataFrame
 feature_summary(df: DataFrame) -> DataFrame
-data_report(df: DataFrame) -> list[Path]
+category_summary(df: DataFrame) -> DataFrame
+data_report(df: DataFrame, folder: Path) -> list[Path]
 ```
 
 ### `tracking.py`

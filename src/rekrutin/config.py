@@ -7,7 +7,8 @@ from typing import Literal, Self
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 from pydantic.alias_generators import to_camel
 
-SHARED_DIR = Path(__file__).resolve().parents[2] / "shared"
+PROJECT_DIR = Path(__file__).resolve().parents[2]
+SHARED_DIR = PROJECT_DIR / "shared"
 
 GridValue = str | int | float | None
 

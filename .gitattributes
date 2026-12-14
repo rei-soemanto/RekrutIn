@@ -2,3 +2,4 @@
 * text=auto
 *.ipynb filter=nbstripout
 *.ipynb diff=ipynb
+data/raw/*.csv -text

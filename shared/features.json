@@ -3,26 +3,28 @@
     {
       "name": "Age",
       "key": "age",
-      "label": "Usia",
+      "label": "Age",
+      "hint": "Enter the candidate's current age.",
       "type": "integer",
       "min": 20,
       "max": 50,
-      "unit": "tahun",
+      "unit": "years",
       "step": 1
     },
     {
       "name": "Gender",
       "key": "gender",
-      "label": "Jenis kelamin",
+      "label": "Gender",
+      "hint": "Choose the candidate's gender.",
       "type": "binary",
       "categories": [
         {
           "value": 0,
-          "label": "Laki-laki"
+          "label": "Male"
         },
         {
           "value": 1,
-          "label": "Perempuan"
+          "label": "Female"
         }
       ],
       "labelsConfirmed": true
@@ -30,24 +32,29 @@
     {
       "name": "EducationLevel",
       "key": "educationLevel",
-      "label": "Tingkat pendidikan",
+      "label": "Education level",
+      "hint": "Choose the highest level completed.",
       "type": "category",
       "categories": [
         {
           "value": 1,
-          "label": "Sarjana (tipe 1)"
+          "label": "Bachelor's (type 1)",
+          "description": "undergraduate degree, coded 1 in the data"
         },
         {
           "value": 2,
-          "label": "Sarjana (tipe 2)"
+          "label": "Bachelor's (type 2)",
+          "description": "undergraduate degree, coded 2 in the data"
         },
         {
           "value": 3,
-          "label": "Magister"
+          "label": "Master's",
+          "description": "postgraduate degree"
         },
         {
           "value": 4,
-          "label": "Doktor"
+          "label": "PhD",
+          "description": "doctoral degree"
         }
       ],
       "labelsConfirmed": true
@@ -55,27 +62,30 @@
     {
       "name": "ExperienceYears",
       "key": "experienceYears",
-      "label": "Lama pengalaman (tahun)",
+      "label": "Years of experience",
+      "hint": "Enter the total years of work experience.",
       "type": "integer",
       "min": 0,
       "max": 15,
-      "unit": "tahun",
+      "unit": "years",
       "step": 1
     },
     {
       "name": "PreviousCompanies",
       "key": "previousCompanies",
-      "label": "Jumlah perusahaan sebelumnya",
+      "label": "Number of previous companies",
+      "hint": "Choose how many past employers.",
       "type": "integer",
       "min": 1,
       "max": 5,
-      "unit": "perusahaan",
+      "unit": "companies",
       "step": 1
     },
     {
       "name": "DistanceFromCompany",
       "key": "distanceFromCompany",
-      "label": "Jarak ke perusahaan (km)",
+      "label": "Distance from company",
+      "hint": "Enter the distance from home to the company.",
       "type": "float",
       "min": 1,
       "max": 51,
@@ -85,7 +95,8 @@
     {
       "name": "InterviewScore",
       "key": "interviewScore",
-      "label": "Skor wawancara",
+      "label": "Interview score",
+      "hint": "Enter the score given by the interviewer.",
       "type": "integer",
       "min": 0,
       "max": 100,
@@ -95,7 +106,8 @@
     {
       "name": "SkillScore",
       "key": "skillScore",
-      "label": "Skor keterampilan",
+      "label": "Skill score",
+      "hint": "Enter the technical skill test score.",
       "type": "integer",
       "min": 0,
       "max": 100,
@@ -105,7 +117,8 @@
     {
       "name": "PersonalityScore",
       "key": "personalityScore",
-      "label": "Skor kepribadian",
+      "label": "Personality score",
+      "hint": "Enter the personality test score.",
       "type": "integer",
       "min": 0,
       "max": 100,
@@ -115,20 +128,24 @@
     {
       "name": "RecruitmentStrategy",
       "key": "recruitmentStrategy",
-      "label": "Strategi rekrutmen",
+      "label": "Recruitment strategy",
+      "hint": "Choose the strategy the hiring team uses.",
       "type": "category",
       "categories": [
         {
           "value": 1,
-          "label": "Agresif"
+          "label": "Aggressive",
+          "description": "hires quickly and actively looks for candidates"
         },
         {
           "value": 2,
-          "label": "Moderat"
+          "label": "Moderate",
+          "description": "hires at a steady pace"
         },
         {
           "value": 3,
-          "label": "Konservatif"
+          "label": "Conservative",
+          "description": "hires carefully and very selectively"
         }
       ],
       "labelsConfirmed": true

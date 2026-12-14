@@ -1,0 +1,36 @@
+{
+  "prediction": 1,
+  "label": "hired",
+  "probability": 0.82,
+  "threshold": 0.5,
+  "topFeatures": [
+    {
+      "feature": "recruitmentStrategy",
+      "label": "Recruitment strategy",
+      "value": 1,
+      "effect": 0.41,
+      "direction": "raises"
+    },
+    {
+      "feature": "skillScore",
+      "label": "Skill score",
+      "value": 90,
+      "effect": 0.17,
+      "direction": "raises"
+    },
+    {
+      "feature": "experienceYears",
+      "label": "Years of experience",
+      "value": 2,
+      "effect": 0.06,
+      "direction": "lowers"
+    }
+  ],
+  "model": {
+    "version": "0",
+    "runId": "example",
+    "name": "RekrutIn",
+    "algorithm": "Example"
+  },
+  "note": "This result is a recommendation to support the recruiter. The final decision stays with a person. The model was trained on synthetic data."
+}

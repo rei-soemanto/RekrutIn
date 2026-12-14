@@ -31,6 +31,7 @@ RekrutIn has three parts that meet at the files in `shared/`:
 
 - `name` is the dataset column and `key` is the field name in the API.
 - A numeric feature has `min`, `max`, `unit` and `step`. A binary or category feature has `categories`.
+- `hint` is the instruction shown above the field. A category can have a `description`, shown after its label in the dropdown.
 - `labelsConfirmed` is `true` once the meaning of the codes has been checked on the Kaggle data card.
 - `step` only guides the form. The API accepts any number inside the range for a `float` feature.
 

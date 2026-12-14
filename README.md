@@ -74,6 +74,7 @@ The MLflow store (`mlflow.db`, `mlartifacts/`, `mlruns/`), prediction logs, note
 | Prediction explanation | Not started |
 | Pickle export and model registry | Not started |
 | Prediction API | Not started |
+| Page design | Done |
 | Web page | Not started |
 | Docker image and Hugging Face Space | Not started |
 
@@ -85,9 +86,10 @@ The MLflow store (`mlflow.db`, `mlartifacts/`, `mlruns/`), prediction logs, note
 - A data report can be generated with the class balance, the share of candidates hired for each feature and the correlations.
 - The data is split once into 1,050 training, 225 validation and 225 test rows with the same share of hired candidates in each, and every run loads that same split.
 - The notebook connects to MLflow, checks and explores the data, and logs the data report as the first tracked run. [A guide](docs/mlflow.md) explains how to find, read and compare runs.
+- [The page design](docs/design/README.md) has a working prototype: a black and white form that says what to enter above every field, offers explained options, and catches every value outside the allowed limits.
 
 ## Contributors
 
 | Name | What they built |
 |---|---|
-| Rei Putra Soemanto | The project setup, the test setup with a generated sample, the automatic checks on every pull request, the feature definitions, settings and prediction format that the notebook and the app share, the dataset checks, the generated data report with its charts, the fixed training, validation and test split, and the MLflow tracking with the notebook's setup and data sections and a guide to reading the runs |
+| Rei Putra Soemanto | The project setup, the test setup with a generated sample, the automatic checks on every pull request, the feature definitions, settings and prediction format that the notebook and the app share, the dataset checks, the generated data report with its charts, the fixed training, validation and test split, the MLflow tracking with the notebook's setup and data sections and a guide to reading the runs, and the page design with a working form prototype |

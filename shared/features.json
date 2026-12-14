@@ -4,6 +4,7 @@
       "name": "Age",
       "key": "age",
       "label": "Usia",
+      "hint": "Isi umur kandidat saat ini.",
       "type": "integer",
       "min": 20,
       "max": 50,
@@ -14,6 +15,7 @@
       "name": "Gender",
       "key": "gender",
       "label": "Jenis kelamin",
+      "hint": "Pilih jenis kelamin kandidat.",
       "type": "binary",
       "categories": [
         {
@@ -31,23 +33,28 @@
       "name": "EducationLevel",
       "key": "educationLevel",
       "label": "Tingkat pendidikan",
+      "hint": "Pilih pendidikan tertinggi yang sudah selesai.",
       "type": "category",
       "categories": [
         {
           "value": 1,
-          "label": "Sarjana (tipe 1)"
+          "label": "Sarjana (tipe 1)",
+          "description": "lulusan S1, kode 1 pada data"
         },
         {
           "value": 2,
-          "label": "Sarjana (tipe 2)"
+          "label": "Sarjana (tipe 2)",
+          "description": "lulusan S1, kode 2 pada data"
         },
         {
           "value": 3,
-          "label": "Magister"
+          "label": "Magister",
+          "description": "lulusan S2"
         },
         {
           "value": 4,
-          "label": "Doktor"
+          "label": "Doktor",
+          "description": "lulusan S3"
         }
       ],
       "labelsConfirmed": true
@@ -56,6 +63,7 @@
       "name": "ExperienceYears",
       "key": "experienceYears",
       "label": "Lama pengalaman (tahun)",
+      "hint": "Isi total lama pengalaman kerja.",
       "type": "integer",
       "min": 0,
       "max": 15,
@@ -66,6 +74,7 @@
       "name": "PreviousCompanies",
       "key": "previousCompanies",
       "label": "Jumlah perusahaan sebelumnya",
+      "hint": "Pilih jumlah tempat kerja kandidat sebelumnya.",
       "type": "integer",
       "min": 1,
       "max": 5,
@@ -76,6 +85,7 @@
       "name": "DistanceFromCompany",
       "key": "distanceFromCompany",
       "label": "Jarak ke perusahaan (km)",
+      "hint": "Isi jarak dari rumah kandidat ke perusahaan.",
       "type": "float",
       "min": 1,
       "max": 51,
@@ -86,6 +96,7 @@
       "name": "InterviewScore",
       "key": "interviewScore",
       "label": "Skor wawancara",
+      "hint": "Isi nilai yang diberikan pewawancara.",
       "type": "integer",
       "min": 0,
       "max": 100,
@@ -96,6 +107,7 @@
       "name": "SkillScore",
       "key": "skillScore",
       "label": "Skor keterampilan",
+      "hint": "Isi nilai tes keterampilan teknis.",
       "type": "integer",
       "min": 0,
       "max": 100,
@@ -106,6 +118,7 @@
       "name": "PersonalityScore",
       "key": "personalityScore",
       "label": "Skor kepribadian",
+      "hint": "Isi nilai tes kepribadian.",
       "type": "integer",
       "min": 0,
       "max": 100,
@@ -116,19 +129,23 @@
       "name": "RecruitmentStrategy",
       "key": "recruitmentStrategy",
       "label": "Strategi rekrutmen",
+      "hint": "Pilih strategi yang dipakai tim perekrut.",
       "type": "category",
       "categories": [
         {
           "value": 1,
-          "label": "Agresif"
+          "label": "Agresif",
+          "description": "merekrut cepat dan aktif mencari kandidat"
         },
         {
           "value": 2,
-          "label": "Moderat"
+          "label": "Moderat",
+          "description": "merekrut dengan laju sedang"
         },
         {
           "value": 3,
-          "label": "Konservatif"
+          "label": "Konservatif",
+          "description": "merekrut hati-hati dan sangat selektif"
         }
       ],
       "labelsConfirmed": true

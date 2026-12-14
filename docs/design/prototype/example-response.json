@@ -1,0 +1,36 @@
+{
+  "prediction": 1,
+  "label": "hired",
+  "probability": 0.82,
+  "threshold": 0.5,
+  "topFeatures": [
+    {
+      "feature": "recruitmentStrategy",
+      "label": "Strategi rekrutmen",
+      "value": 1,
+      "effect": 0.41,
+      "direction": "raises"
+    },
+    {
+      "feature": "skillScore",
+      "label": "Skor keterampilan",
+      "value": 90,
+      "effect": 0.17,
+      "direction": "raises"
+    },
+    {
+      "feature": "experienceYears",
+      "label": "Lama pengalaman (tahun)",
+      "value": 2,
+      "effect": 0.06,
+      "direction": "lowers"
+    }
+  ],
+  "model": {
+    "version": "0",
+    "runId": "contoh",
+    "name": "RekrutIn",
+    "algorithm": "Contoh"
+  },
+  "note": "Hasil ini rekomendasi untuk membantu perekrut. Keputusan akhir tetap di tangan manusia. Model dilatih dengan data sintetis."
+}

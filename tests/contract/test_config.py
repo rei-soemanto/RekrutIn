@@ -48,4 +48,4 @@ def test_split_ratios_that_do_not_add_up_are_rejected() -> None:
 
 def test_a_numeric_feature_without_a_range_is_rejected() -> None:
     with pytest.raises(ValidationError, match="needs a min below its max"):
-        Feature(name="Age", key="age", label="Usia", type="integer", step=1)
+        Feature(name="Age", key="age", label="Usia", hint="Isi umur.", type="integer", step=1)

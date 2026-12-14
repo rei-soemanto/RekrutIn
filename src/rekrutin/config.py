@@ -60,12 +60,14 @@ class Config(SharedModel):
 class Category(SharedModel):
     value: int
     label: str
+    description: str | None = None
 
 
 class Feature(SharedModel):
     name: str
     key: str
     label: str
+    hint: str
     type: Literal["integer", "float", "binary", "category"]
     min: float | None = None
     max: float | None = None

@@ -25,7 +25,7 @@
           "label": "Perempuan"
         }
       ],
-      "labelsConfirmed": false
+      "labelsConfirmed": true
     },
     {
       "name": "EducationLevel",
@@ -50,7 +50,7 @@
           "label": "Doktor"
         }
       ],
-      "labelsConfirmed": false
+      "labelsConfirmed": true
     },
     {
       "name": "ExperienceYears",
@@ -131,7 +131,7 @@
           "label": "Konservatif"
         }
       ],
-      "labelsConfirmed": false
+      "labelsConfirmed": true
     }
   ],
   "target": {

@@ -37,7 +37,7 @@ RekrutIn has three parts that meet at the files in `shared/`:
 ### Settings
 
 - `ageGroups` lists the edges of the groups. The lower edge is included and the upper edge is not, so `[20, 30, 40, 51]` means 20 to 29, 30 to 39 and 40 to 50.
-- `grids` has one entry per model: `logistic`, `tree`, `forest`, `xgboost` and `svm`. These names are also used in the MLflow run names.
+- `grids` has one entry per model: `logistic`, `tree`, `forest`, `xgboost` and `svm`. These names are also used in the MLflow run names, which are explained in [mlflow.md](mlflow.md).
 
 ### Top features in the response
 
@@ -75,11 +75,12 @@ data_report(df: DataFrame, folder: Path) -> list[Path]
 ### `tracking.py`
 
 ```python
-connect() -> None
+connect(tracking_uri: str | None = None) -> None
 start_run(stage: str, model: str, variant: str, owner: str) -> ActiveRun
-log_params(params: dict) -> None
+log_params(params: dict[str, object]) -> None
 log_metrics(metrics: dict[str, float], prefix: str) -> None
 log_figures(figures: dict[str, Figure]) -> None
+log_files(paths: list[Path], folder: str) -> None
 log_model(pipeline: Pipeline, X_example: DataFrame) -> None
 register(run_id: str) -> str
 ```

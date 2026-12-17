@@ -40,6 +40,14 @@ RekrutIn has three parts that meet at the files in `shared/`:
 - `ageGroups` lists the edges of the groups. The lower edge is included and the upper edge is not, so `[20, 30, 40, 51]` means 20 to 29, 30 to 39 and 40 to 50.
 - `grids` has one entry per model: `logistic`, `tree`, `forest`, `xgboost` and `svm`. These names are also used in the MLflow run names, which are explained in [mlflow.md](mlflow.md).
 
+### Models and runs
+
+- A probability equal to the threshold counts as hired, on the page and in the metrics.
+- `tune` searches the grid with GridSearchCV, scores every candidate with accuracy, precision, recall, F1 and ROC-AUC, and keeps the one with the best mean F1. The cross-validation folds are shuffled with the fixed seed, so a search gives the same result every time.
+- With `class_weight="balanced"`, the class weight is fixed instead of searched. XGBoost has no class weight, so it gets `scale_pos_weight`: the number of not-hired candidates divided by the number of hired ones in the training rows.
+- `threshold_for` tries every threshold from 0.05 to 0.95 in steps of 0.01 and keeps the one with the best F1. If several tie, it keeps the one nearest the default threshold.
+- The feature importance chart shows the trees' own importances, the size of the coefficients for a linear model, and the drop in ROC-AUC when a feature is shuffled for an SVM with an RBF kernel. The majority baseline has no chart.
+
 ### Top features in the response
 
 `topFeatures` always has three entries, largest effect first. `effect` is the size of the change in probability, between 0 and 1. `direction` is `raises`, `lowers`, or `none` when the feature made no difference for this candidate.
@@ -82,6 +90,7 @@ log_params(params: dict[str, object]) -> None
 log_metrics(metrics: dict[str, float], prefix: str) -> None
 log_figures(figures: dict[str, Figure]) -> None
 log_files(paths: list[Path], folder: str) -> None
+log_evaluation(evaluation: Evaluation, prefix: str) -> None
 log_model(pipeline: Pipeline, X_example: DataFrame) -> None
 register(run_id: str) -> str
 ```
@@ -89,28 +98,38 @@ register(run_id: str) -> str
 ### `features.py` and `baselines.py`
 
 ```python
-build_preprocessor(features: list[Feature], drop: tuple[str, ...] = ()) -> ColumnTransformer
+build_preprocessor(features: list[Feature] | None = None, drop: tuple[str, ...] = ()) -> ColumnTransformer
 build_pipeline(estimator: BaseEstimator, drop: tuple[str, ...] = ()) -> Pipeline
 majority_baseline() -> Pipeline
-default_logistic() -> Pipeline
+train_majority_baseline(X: DataFrame, y: Series) -> TrainedModel
 ```
 
 ### `tuning.py`
 
 ```python
-param_grid(model_name: str) -> dict[str, list]
-tune(model_name: str, X: DataFrame, y: Series, class_weight: str | None = None) -> SearchResult
+make_estimator(name: str, class_weight: str | None = None, y: Series | None = None) -> BaseEstimator
+param_grid(name: str, class_weight: str | None = None) -> dict[str, list]
+tune(name: str, X: DataFrame, y: Series, class_weight: str | None = None) -> TrainedModel
+cross_validated(name: str, variant: str, pipeline: Pipeline, X: DataFrame, y: Series) -> TrainedModel
+threshold_for(y_true: Series, y_prob: ndarray) -> float
 best_threshold(pipeline: Pipeline, X_val: DataFrame, y_val: Series) -> float
+log_run(model: TrainedModel, X_train: DataFrame, X_val: DataFrame, y_val: Series, threshold: float | None = None) -> RunResult
+log_threshold_run(result: RunResult, X_train: DataFrame, X_val: DataFrame, y_val: Series) -> RunResult
+top_models(results: list[RunResult], count: int = 2) -> list[RunResult]
+comparison(results: list[RunResult]) -> DataFrame
 ```
 
 ### `metrics.py`
 
 ```python
+predict_labels(y_prob: ndarray, threshold: float) -> ndarray
 classification_metrics(y_true: Series, y_prob: ndarray, threshold: float) -> dict[str, float]
 classification_report_text(y_true: Series, y_prob: ndarray, threshold: float) -> str
 confusion_matrix_figure(y_true: Series, y_prob: ndarray, threshold: float) -> Figure
 roc_curve_figure(y_true: Series, y_prob: ndarray) -> Figure
-feature_importance_figure(pipeline: Pipeline, features: list[Feature]) -> Figure
+feature_importance(pipeline: Pipeline, X: DataFrame, y: Series) -> Series
+feature_importance_figure(importance: Series) -> Figure
+evaluate(pipeline: Pipeline, X: DataFrame, y: Series, threshold: float) -> Evaluation
 ```
 
 ### `selection.py` and `fairness.py`

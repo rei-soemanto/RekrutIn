@@ -53,7 +53,7 @@ Predicting Hiring Decisions in Recruitment Data by Rabie El Kharoua, published o
 
 ## Never commit
 
-The MLflow store (`mlflow.db`, `mlartifacts/`, `mlruns/`), prediction logs, notebook outputs and `.env` files.
+The MLflow store (`mlflow.db`, `mlartifacts/`, `mlruns/`), notebook outputs and `.env` files.
 
 ## Features
 
@@ -64,11 +64,11 @@ The MLflow store (`mlflow.db`, `mlartifacts/`, `mlruns/`), prediction logs, note
 | Data validation and exploration | In progress |
 | Stratified split | Done |
 | MLflow tracking | Done |
-| Preprocessing pipeline | Not started |
-| Baseline models | Not started |
-| Model tuning | Not started |
-| Class weighting and threshold | Not started |
-| Evaluation metrics and charts | Not started |
+| Preprocessing pipeline | Done |
+| Baseline models | Done |
+| Model tuning | Done |
+| Class weighting and threshold | Done |
+| Evaluation metrics and charts | Done |
 | Model selection and test evaluation | Not started |
 | Fairness check | Not started |
 | Prediction explanation | Not started |
@@ -87,9 +87,12 @@ The MLflow store (`mlflow.db`, `mlartifacts/`, `mlruns/`), prediction logs, note
 - The data is split once into 1,050 training, 225 validation and 225 test rows with the same share of hired candidates in each, and every run loads that same split.
 - The notebook connects to MLflow, checks and explores the data, and logs the data report as the first tracked run. [A guide](docs/mlflow.md) explains how to find, read and compare runs.
 - [The page design](docs/design/README.md) has a working prototype: a black and white form that says what to enter above every field, offers explained options, and catches every value outside the allowed limits, and a separate page that shows only the result.
+- Every model prepares its input inside one pipeline that is fitted on training rows only and can be saved and loaded again without changing a prediction.
+- Every run is scored with accuracy, precision, recall, F1 and ROC-AUC, with a confusion matrix, a ROC curve, a feature importance chart and a classification report.
+- The notebook trains a majority-class baseline and tunes all five models with grid search and 5-fold cross-validation, once as they are and once with balanced class weights, then picks a better decision threshold for the two best models. Every one of these is a run in MLflow, and a table compares them all.
 
 ## Contributors
 
 | Name | What they built |
 |---|---|
-| Rei Putra Soemanto | The project setup, the test setup with a generated sample, the automatic checks on every pull request, the feature definitions, settings and prediction format that the notebook and the app share, the dataset checks, the generated data report with its charts, the fixed training, validation and test split, the MLflow tracking with the notebook's setup and data sections and a guide to reading the runs, and the page design with a working prototype of the form and the result page |
+| Rei Putra Soemanto | The project setup, the test setup with a generated sample, the automatic checks on every pull request, the feature definitions, settings and prediction format that the notebook and the app share, the dataset checks, the generated data report with its charts, the fixed training, validation and test split, the MLflow tracking with the notebook's setup and data sections and a guide to reading the runs, the page design with a working prototype of the form and the result page, the preprocessing pipeline, the evaluation metrics and charts, the majority-class baseline, and the tuning of the five models with class weighting and threshold runs in the notebook |

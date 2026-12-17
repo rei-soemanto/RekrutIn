@@ -1,4 +1,8 @@
+import logging
 import re
+import warnings
+from collections.abc import Iterator
+from contextlib import contextmanager
 from pathlib import Path
 from urllib.error import URLError
 from urllib.request import urlopen
@@ -18,6 +22,7 @@ from rekrutin.metrics import Evaluation
 MODEL_NAME = "model"
 NAME_PART = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
 START_COMMAND = "uv run mlflow ui --backend-store-uri sqlite:///mlflow.db --port 5050"
+QUIET_LOGGERS = ("mlflow.sklearn", "mlflow.utils.environment", "mlflow.models.model")
 
 
 def connect(tracking_uri: str | None = None) -> None:
@@ -70,7 +75,27 @@ def log_evaluation(evaluation: Evaluation, prefix: str) -> None:
     mlflow.log_text(evaluation.report, f"reports/{prefix}-classification-report.txt")
 
 
+@contextmanager
+def _quiet_model_logging() -> Iterator[None]:
+    loggers = [logging.getLogger(name) for name in QUIET_LOGGERS]
+    levels = [logger.level for logger in loggers]
+    for logger in loggers:
+        logger.setLevel(logging.ERROR)
+    try:
+        with warnings.catch_warnings():
+            warnings.filterwarnings("ignore", message=".*Inferred schema contains integer.*")
+            yield
+    finally:
+        for logger, level in zip(loggers, levels, strict=True):
+            logger.setLevel(level)
+
+
 def log_model(pipeline: Pipeline, X_example: pd.DataFrame) -> None:
+    with _quiet_model_logging():
+        _log_sklearn_model(pipeline, X_example)
+
+
+def _log_sklearn_model(pipeline: Pipeline, X_example: pd.DataFrame) -> None:
     mlflow.sklearn.log_model(
         pipeline,
         name=MODEL_NAME,

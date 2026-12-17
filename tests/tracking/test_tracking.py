@@ -15,14 +15,6 @@ from rekrutin.metrics import Evaluation
 
 
 @pytest.fixture
-def connected(tracking_uri: str, tmp_path: Path) -> None:
-    mlflow.create_experiment(
-        load_config().mlflow.experiment, artifact_location=(tmp_path / "artifacts").as_uri()
-    )
-    tracking.connect(tracking_uri)
-
-
-@pytest.fixture
 def pipeline(sample_frame: pd.DataFrame) -> Pipeline:
     steps = [("scale", StandardScaler()), ("classify", LogisticRegression())]
     return Pipeline(steps).fit(

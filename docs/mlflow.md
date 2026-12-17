@@ -66,12 +66,15 @@ Click the name of a run. The **Overview** tab shows:
 - **Logged models**: the trained model, including its preprocessing.
 - **Registered models**: the version number, if this model was registered.
 
-The **Artifacts** tab has the charts and files, such as the confusion matrix.
+The **Artifacts** tab has the charts in `charts/` (confusion matrix, ROC curve and feature importance), the classification report in `reports/`, and the model in `model/`.
+
+The parameters include the model's best settings from the grid search, the threshold, the class weight, the features used, the seed and the number of settings tried (`candidates`). A threshold run also names the run it started from in `base_run`.
 
 | Metric starts with | Scored on |
 |---|---|
 | `cv_` | Cross-validation inside the training rows |
 | `val_` | The validation rows, used to compare models |
+| `val_default_` | The validation rows at the default threshold of 0.5, in a threshold run |
 | `test_` | The test rows, used once for the chosen model |
 | `data_` | Facts about the dataset, not a score |
 

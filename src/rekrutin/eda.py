@@ -70,7 +70,7 @@ def class_balance_figure(df: pd.DataFrame) -> Figure:
     axes.set_xlim(0, balance["rows"].max() * 1.2)
     axes.invert_yaxis()
     axes.set_xlabel("Candidates", color=INK_SOFT)
-    _style(axes, "Candidates by hiring decision")
+    style_axes(axes, "Candidates by hiring decision")
     return figure
 
 
@@ -90,7 +90,7 @@ def hire_rate_figure(df: pd.DataFrame) -> Figure:
         axes.axhline(overall, color=INK, linewidth=1, linestyle="--")
         axes.set_ylim(0, min(1, top * 1.15))
         axes.yaxis.set_major_formatter(lambda value, _: f"{value:.0%}")
-        _style(axes, name)
+        style_axes(axes, name)
     figure.suptitle(
         f"Share of candidates hired, by feature (dashed line: all candidates, {overall:.0%})",
         color=INK,
@@ -115,7 +115,7 @@ def correlation_figure(df: pd.DataFrame) -> Figure:
             ink = SURFACE if abs(value) > 0.6 else INK
             axes.text(column, row, f"{value:.2f}", ha="center", va="center", color=ink, fontsize=8)
     figure.colorbar(image, ax=axes, shrink=0.7, label="Correlation")
-    _style(axes, "Correlation between the features and the hiring decision")
+    style_axes(axes, "Correlation between the features and the hiring decision")
     return figure
 
 
@@ -145,7 +145,7 @@ def _bands(values: pd.Series, feature: Feature) -> pd.Series:
     return pd.cut(values, [-inf, *edges[1:-1], inf], right=False, labels=labels)
 
 
-def _style(axes: Axes, title: str) -> None:
+def style_axes(axes: Axes, title: str) -> None:
     axes.set_facecolor(SURFACE)
     axes.set_title(title, color=INK, fontsize=11, loc="left")
     axes.tick_params(colors=INK_SOFT, labelsize=9, length=0)

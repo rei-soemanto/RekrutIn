@@ -7,6 +7,9 @@ import numpy as np
 import pandas as pd
 import pytest
 
+from rekrutin import tracking
+from rekrutin.config import load_config
+
 SAMPLE_ROWS = 200
 SAMPLE_SEED = 7
 
@@ -58,3 +61,11 @@ def tracking_uri(empty_store: Path, tmp_path: Path) -> Iterator[str]:
     mlflow.set_tracking_uri(uri)
     yield uri
     mlflow.set_tracking_uri(previous)
+
+
+@pytest.fixture
+def connected(tracking_uri: str, tmp_path: Path) -> None:
+    mlflow.create_experiment(
+        load_config().mlflow.experiment, artifact_location=(tmp_path / "artifacts").as_uri()
+    )
+    tracking.connect(tracking_uri)

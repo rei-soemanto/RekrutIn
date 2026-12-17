@@ -11,6 +11,7 @@ from sklearn.preprocessing import StandardScaler
 from rekrutin import tracking
 from rekrutin.config import load_config, load_features
 from rekrutin.data import file_hash
+from rekrutin.metrics import Evaluation
 
 
 @pytest.fixture
@@ -91,6 +92,19 @@ def test_params_metrics_charts_and_files_are_logged(connected: None, tmp_path: P
     assert data.metrics == {"val_f1": 0.5, "val_recall": 1.0}
     assert artifact_paths(run.info.run_id, "charts") == ["charts/roc-curve.png"]
     assert artifact_paths(run.info.run_id, "notes") == ["notes/note.md"]
+
+
+def test_an_evaluation_is_logged_with_its_prefix(connected: None) -> None:
+    evaluation = Evaluation(
+        metrics={"f1": 0.7}, report="report text", figures={"roc-curve": Figure()}
+    )
+
+    with tracking.start_run("tune", "logistic", "default", owner="Rei") as run:
+        tracking.log_evaluation(evaluation, "val")
+
+    assert mlflow.get_run(run.info.run_id).data.metrics == {"val_f1": 0.7}
+    assert artifact_paths(run.info.run_id, "charts") == ["charts/val-roc-curve.png"]
+    assert artifact_paths(run.info.run_id, "reports") == ["reports/val-classification-report.txt"]
 
 
 def test_a_registered_model_predicts_like_the_logged_one(

@@ -13,6 +13,7 @@ from sklearn.pipeline import Pipeline
 
 from rekrutin.config import load_config
 from rekrutin.data import file_hash
+from rekrutin.metrics import Evaluation
 
 MODEL_NAME = "model"
 NAME_PART = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
@@ -61,6 +62,12 @@ def log_figures(figures: dict[str, Figure]) -> None:
 def log_files(paths: list[Path], folder: str) -> None:
     for path in paths:
         mlflow.log_artifact(str(path), folder)
+
+
+def log_evaluation(evaluation: Evaluation, prefix: str) -> None:
+    log_metrics(evaluation.metrics, prefix)
+    log_figures({f"{prefix}-{name}": figure for name, figure in evaluation.figures.items()})
+    mlflow.log_text(evaluation.report, f"reports/{prefix}-classification-report.txt")
 
 
 def log_model(pipeline: Pipeline, X_example: pd.DataFrame) -> None:

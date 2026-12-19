@@ -2022,8 +2022,6 @@ version = "0.1.0"
 source = { editable = "." }
 dependencies = [
     { name = "fastapi" },
-    { name = "matplotlib" },
-    { name = "mlflow" },
     { name = "pandas" },
     { name = "pydantic" },
     { name = "scikit-learn" },
@@ -2039,12 +2037,14 @@ dev = [
     { name = "pytest" },
     { name = "ruff" },
 ]
+train = [
+    { name = "matplotlib" },
+    { name = "mlflow" },
+]
 
 [package.metadata]
 requires-dist = [
     { name = "fastapi", specifier = ">=0.168.0" },
-    { name = "matplotlib", specifier = ">=3.11.2" },
-    { name = "mlflow", specifier = ">=3.18.1" },
     { name = "pandas", specifier = ">=3.1.2" },
     { name = "pydantic", specifier = ">=2.14.4" },
     { name = "scikit-learn", specifier = ">=1.7.2,<1.8" },
@@ -2059,6 +2059,10 @@ dev = [
     { name = "nbstripout", specifier = ">=0.9.2" },
     { name = "pytest", specifier = ">=9.2.0" },
     { name = "ruff", specifier = ">=0.17.7" },
+]
+train = [
+    { name = "matplotlib", specifier = ">=3.11.2" },
+    { name = "mlflow", specifier = ">=3.18.1" },
 ]
 
 [[package]]

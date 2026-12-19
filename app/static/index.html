@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" href="data:,">
+    <title>Candidate details | RekrutIn</title>
+    <script src="vendor/tailwind-4.3.5.js"></script>
+    <script src="form.js" type="module"></script>
+  </head>
+  <body class="min-h-dvh bg-white font-sans text-base text-black antialiased">
+    <header class="border-b border-black">
+      <div class="mx-auto max-w-3xl px-4 py-5 sm:px-8">
+        <p class="text-2xl font-bold">RekrutIn</p>
+        <p class="text-sm text-neutral-600">Hiring recommendations powered by machine learning</p>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-3xl px-4 py-8 sm:px-8">
+      <form id="candidate" class="grid gap-10" autocomplete="off" novalidate>
+        <div>
+          <h1 class="text-3xl font-bold">Candidate details</h1>
+          <p class="mt-2 text-neutral-600">All fields are required.</p>
+        </div>
+
+        <div id="problems" class="border-2 border-black p-5 outline-none" role="alert" tabindex="-1" hidden></div>
+        <div id="groups" class="grid gap-10"></div>
+
+        <div class="flex flex-wrap gap-3">
+          <button id="predict" type="submit" class="min-h-11 cursor-pointer border border-black bg-black px-6 font-semibold text-white hover:bg-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black disabled:cursor-wait disabled:bg-neutral-600">Predict</button>
+          <button type="reset" class="min-h-11 cursor-pointer border border-black bg-white px-6 font-semibold text-black hover:bg-neutral-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black">Reset</button>
+        </div>
+      </form>
+    </main>
+
+    <footer class="border-t border-neutral-300">
+      <div class="mx-auto max-w-3xl px-4 py-5 text-xs text-neutral-600 sm:px-8">
+        <p>Data: Predicting Hiring Decisions in Recruitment Data, Rabie El Kharoua, Kaggle, CC BY 4.0. The model was trained on synthetic data.</p>
+        <p class="mt-1">Machine Learning course project, Universitas Ciputra Surabaya.</p>
+      </div>
+    </footer>
+  </body>
+</html>

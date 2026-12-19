@@ -1,0 +1,9 @@
+*
+!requirements.txt
+!shared/
+!src/rekrutin/
+!app/
+!models/model.pkl
+!models/model.json
+**/__pycache__
+**/*.pyc

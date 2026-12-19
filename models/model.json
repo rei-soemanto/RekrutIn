@@ -1,0 +1,34 @@
+{
+  "version": "1",
+  "runId": "a3a3f8df19574c259419737a2bf83a76",
+  "modelName": "RekrutIn",
+  "algorithm": "Random Forest",
+  "threshold": 0.37,
+  "features": [
+    "Age",
+    "Gender",
+    "EducationLevel",
+    "ExperienceYears",
+    "PreviousCompanies",
+    "DistanceFromCompany",
+    "InterviewScore",
+    "SkillScore",
+    "PersonalityScore",
+    "RecruitmentStrategy"
+  ],
+  "reference": {
+    "Age": 35.0,
+    "Gender": 0.0,
+    "EducationLevel": 2.0,
+    "ExperienceYears": 8.0,
+    "PreviousCompanies": 3.0,
+    "DistanceFromCompany": 25.802136300829154,
+    "InterviewScore": 53.0,
+    "SkillScore": 53.0,
+    "PersonalityScore": 49.0,
+    "RecruitmentStrategy": 2.0
+  },
+  "sklearnVersion": "1.7.2",
+  "xgboostVersion": "3.2.0",
+  "exportedAt": "2026-12-19T06:30:36+00:00"
+}

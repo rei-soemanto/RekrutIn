@@ -6,9 +6,12 @@ import mlflow
 import numpy as np
 import pandas as pd
 import pytest
+from sklearn.linear_model import LogisticRegression
+from sklearn.pipeline import Pipeline
 
 from rekrutin import tracking
-from rekrutin.config import load_config
+from rekrutin.config import load_config, load_features
+from rekrutin.features import build_pipeline
 
 SAMPLE_ROWS = 200
 SAMPLE_SEED = 7
@@ -40,6 +43,15 @@ def generated_sample() -> pd.DataFrame:
     )
     sample["HiringDecision"] = (score > score.quantile(0.7)).astype(int)
     return sample
+
+
+@pytest.fixture(scope="session")
+def trained_pipeline(generated_sample: pd.DataFrame) -> Pipeline:
+    definitions = load_features()
+    pipeline = build_pipeline(LogisticRegression(max_iter=2000))
+    return pipeline.fit(
+        generated_sample[definitions.names], generated_sample[definitions.target.name]
+    )
 
 
 @pytest.fixture

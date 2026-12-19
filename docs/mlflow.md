@@ -41,6 +41,7 @@ Each run also has these tags:
 | `owner` | Who made the run |
 | `data_version` | The first 12 characters of the dataset's hash; the same value means the same data |
 | `split_seed` | The seed of the fixed split |
+| `test_reuse` | Only on runs that read the test rows: `false` for the first, `true` for any later one |
 
 ## Find a run
 
@@ -70,12 +71,18 @@ The **Artifacts** tab has the charts in `charts/` (confusion matrix, ROC curve a
 
 The parameters include the model's best settings from the grid search, the threshold, the class weight, the features used, the seed and the number of settings tried (`candidates`). A threshold run also names the run it started from in `base_run`.
 
+The `select` run names the run it chose in `selected_run` and says why in `reason`. Its artifacts add `selection/` (the table of candidates, the reason and the evaluation checks) and `fairness/` (recall and selection rate per gender and per age group). Its model is the one that was registered and exported. The `fairness` run names the chosen run in `base_run` and lists the features it left out in `dropped`.
+
 | Metric starts with | Scored on |
 |---|---|
 | `cv_` | Cross-validation inside the training rows |
 | `val_` | The validation rows, used to compare models |
 | `val_default_` | The validation rows at the default threshold of 0.5, in a threshold run |
 | `test_` | The test rows, used once for the chosen model |
+| `test_baseline_` | The test rows, scored by the majority baseline next to the chosen model |
+| `test_fairness_` | Recall, selection rate and the largest gaps per gender and age group on the test rows |
+| `selected_val_` | The validation scores of the chosen run, copied into the `select` run |
+| `val_all_features_` | The validation rows, scored by the model with all features, in the `fairness` run |
 | `data_` | Facts about the dataset, not a score |
 
 ## Compare runs

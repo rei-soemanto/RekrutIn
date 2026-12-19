@@ -48,6 +48,15 @@ RekrutIn has three parts that meet at the files in `shared/`:
 - `threshold_for` tries every threshold from 0.05 to 0.95 in steps of 0.01 and keeps the one with the best F1. If several tie, it keeps the one nearest the default threshold.
 - The feature importance chart shows the trees' own importances, the size of the coefficients for a linear model, and the drop in ROC-AUC when a feature is shuffled for an SVM with an RBF kernel. The majority baseline has no chart.
 
+### Selection, fairness and explanation
+
+- `select_best` reads the tuning and threshold runs back from MLflow. The highest validation F1 wins and ROC-AUC breaks a tie. A simpler model within `simplerModelMargin` of the best F1 is preferred, from simplest: Logistic Regression, Decision Tree, SVM, Random Forest, XGBoost.
+- `retrain` builds the chosen model again from its logged settings and fits it on the training and validation rows together.
+- `evaluate_on_test` is the only function that reads the test rows. It scores the chosen model and the references passed to it, groups the predictions by gender and age group, and tags the run `test_reuse=true` if any earlier run already has test scores.
+- `evaluation_checks` compares the results with the targets in `shared/config.json`: check 1 (test F1 and ROC-AUC, and the majority baseline), check 2 (validation F1 against `tune-logistic-default`) and check 3 (the largest recall gap against `fairnessGap`). Check 4 is the deployment test in `tests/deploy`.
+- The run without gender and age trains the chosen model on the training rows with and without those two features and compares them on the validation rows, so the test rows stay untouched.
+- `top_features` sets each feature in turn to its reference value (the median of a number, rounded for whole numbers, or the most common category, from the rows the final model was trained on) and measures how much the probability of being hired changes. The reference values are saved in `models/model.json`.
+
 ### Top features in the response
 
 `topFeatures` always has three entries, largest effect first. `effect` is the size of the change in probability, between 0 and 1. `direction` is `raises`, `lowers`, or `none` when the feature made no difference for this candidate.
@@ -135,12 +144,19 @@ evaluate(pipeline: Pipeline, X: DataFrame, y: Series, threshold: float) -> Evalu
 ### `selection.py` and `fairness.py`
 
 ```python
+candidate_runs(run_ids: list[str] | None = None) -> DataFrame
 select_best(runs: DataFrame) -> Candidate
-retrain(candidate: Candidate, X: DataFrame, y: Series) -> Pipeline
-evaluate_on_test(pipeline: Pipeline, X_test: DataFrame, y_test: Series, threshold: float) -> dict[str, float]
+retrain(candidate: Candidate, X: DataFrame, y: Series, drop: tuple[str, ...] = ()) -> Pipeline
+log_selection(candidate: Candidate, runs: DataFrame) -> None
+evaluate_on_test(pipeline: Pipeline, X_test: DataFrame, y_test: Series, threshold: float, references: dict[str, tuple[Pipeline, float]] | None = None) -> FinalEvaluation
+evaluation_checks(result: FinalEvaluation, candidate: Candidate, runs: DataFrame) -> DataFrame
+log_checks(checks: DataFrame) -> None
 age_groups(ages: Series) -> Series
+gender_groups(genders: Series) -> Series
 group_metrics(y_true: Series, y_pred: ndarray, groups: Series) -> DataFrame
-fairness_report(pipeline: Pipeline, X_test: DataFrame, y_test: Series, threshold: float) -> FairnessReport
+fairness_report(pipeline: Pipeline, X: DataFrame, y: Series, threshold: float) -> FairnessReport
+log_fairness(report: FairnessReport, prefix: str) -> None
+compare_without_sensitive(all_features: Pipeline, without: Pipeline, X_val: DataFrame, y_val: Series, threshold: float, base_run: str) -> DataFrame
 ```
 
 ### `explain.py` and `export.py`
@@ -148,8 +164,11 @@ fairness_report(pipeline: Pipeline, X_test: DataFrame, y_test: Series, threshold
 ```python
 reference_values(X_train: DataFrame) -> dict[str, float]
 top_features(pipeline: Pipeline, row: DataFrame, reference: dict[str, float], k: int) -> list[FeatureEffect]
-export(version: str) -> tuple[Path, Path]
+export(run_id: str, reference: dict[str, float], X_check: DataFrame, folder: Path = MODELS_DIR) -> tuple[Path, Path]
+read_info(folder: Path = MODELS_DIR) -> ModelInfo
 ```
+
+`explain.py` and `config.py` import neither MLflow nor matplotlib, so the app and the Docker image only need the packages in `requirements.txt`.
 
 ## API
 
@@ -158,3 +177,18 @@ export(version: str) -> tuple[Path, Path]
 | `GET /health` | Whether the service is ready |
 | `GET /model` | `models/model.json` with the feature definitions, used to build the form |
 | `POST /predict` | The recommendation, as described in the response schema |
+
+- The app loads `models/model.pkl` and `models/model.json` once at start-up. It refuses to start if the installed scikit-learn or XGBoost version differs from the one in `model.json`, or if the model's features differ from `shared/features.json`. It never loads any other pickle file.
+- The request model is built from `shared/features.json`, so the API accepts exactly the same ranges and options as the form. Whole numbers must be sent as whole numbers, and text is never turned into a number.
+- An invalid request gets status 422 with `detail` (one sentence) and `errors` (one entry per problem with `field` and `message`). The messages are in words, for example "Age is too high. Enter a whole number from 20 to 50 years."
+- The service keeps nothing it receives: no log of candidates, no database.
+
+## Container
+
+`requirements.txt` holds only what the service needs, exported from `uv.lock`; the training packages (MLflow, matplotlib) are in the `train` group and stay out of the image:
+
+```bash
+uv export --no-default-groups --no-hashes --no-emit-project --format requirements-txt -o requirements.txt
+```
+
+The `Dockerfile` starts from `python:3.11-slim`, copies `app`, `src/rekrutin`, `shared` and the two model files, runs as a user without root rights (uid 1000, as Hugging Face Spaces expects) and starts uvicorn on port 7860. `docs/space/README.md` is the README of the Hugging Face Space, with the settings the Space reads.

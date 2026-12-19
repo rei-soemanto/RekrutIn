@@ -45,7 +45,28 @@ uv run uvicorn app.main:app --reload --port 8000                       # http://
 
 docker build -t rekrutin .
 docker run --rm -p 7860:7860 rekrutin                                  # http://localhost:7860
+uv run pytest tests/deploy                                             # the 20 deployment cases, against the running service
 ```
+
+`requirements.txt` lists only what the service needs. After a change to the packages, export it again:
+
+```bash
+uv export --no-default-groups --no-hashes --no-emit-project --format requirements-txt -o requirements.txt
+```
+
+## Run it on Hugging Face
+
+The same image runs as a Hugging Face Docker Space. Create a Space with the Docker SDK and a blank template, log in with `uvx --from huggingface_hub hf auth login`, then upload the files the image needs and the Space README:
+
+```bash
+uvx --from huggingface_hub hf upload <account>/<space> . . --repo-type space \
+  --include "Dockerfile" --include ".dockerignore" --include "requirements.txt" \
+  --include "app/**" --include "src/rekrutin/**" --include "shared/**" --include "models/model.*" \
+  --exclude "**/__pycache__/**"
+uvx --from huggingface_hub hf upload <account>/<space> docs/space/README.md README.md --repo-type space
+```
+
+Upload again after every new export of the model; the Space rebuilds itself.
 
 ## Dataset
 
@@ -69,14 +90,15 @@ The MLflow store (`mlflow.db`, `mlartifacts/`, `mlruns/`), notebook outputs and 
 | Model tuning | Done |
 | Class weighting and threshold | Done |
 | Evaluation metrics and charts | Done |
-| Model selection and test evaluation | Not started |
-| Fairness check | Not started |
-| Prediction explanation | Not started |
-| Pickle export and model registry | Not started |
-| Prediction API | Not started |
+| Model selection and test evaluation | Done |
+| Fairness check | Done |
+| Prediction explanation | Done |
+| Pickle export and model registry | Done |
+| Prediction API | Done |
 | Page design | Done |
-| Web page | Not started |
-| Docker image and Hugging Face Space | Not started |
+| Web page | Done |
+| Docker image and Hugging Face Space | In progress |
+| Deployment test cases | Done |
 
 ## Progress so far
 
@@ -90,9 +112,16 @@ The MLflow store (`mlflow.db`, `mlartifacts/`, `mlruns/`), notebook outputs and 
 - Every model prepares its input inside one pipeline that is fitted on training rows only and can be saved and loaded again without changing a prediction.
 - Every run is scored with accuracy, precision, recall, F1 and ROC-AUC, with a confusion matrix, a ROC curve, a feature importance chart and a classification report.
 - The notebook trains a majority-class baseline and tunes all five models with grid search and 5-fold cross-validation, once as they are and once with balanced class weights, then picks a better decision threshold for the two best models. Every one of these is a run in MLflow, and a table compares them all.
+- The notebook chooses the best model from the logged runs, trains it again on the training and validation rows, and evaluates it once on the test rows next to the majority baseline, with every evaluation check and its result logged in the same run.
+- Recall and selection rate are reported per gender and per age group, with every gap shown even when it is above the target, and the chosen model is trained once more without gender and age to compare.
+- Every prediction explains itself with the three features that changed the probability most, and whether each one raised or lowered it.
+- The chosen model is registered in MLflow and exported as a pickle file with its metadata, checked to give exactly the same probabilities as the registered version.
+- The API answers with the recommendation, the probability, the threshold, the three reasons, the model version and the note that a person decides, and it rejects every value outside the allowed limits with a message in words.
+- The form and the result page now use the real model through the API.
+- The service runs in a Docker image as a user without root rights, and 20 deployment cases check it against the notebook model, including six invalid requests.
 
 ## Contributors
 
 | Name | What they built |
 |---|---|
-| Rei Putra Soemanto | The project setup, the test setup with a generated sample, the automatic checks on every pull request, the feature definitions, settings and prediction format that the notebook and the app share, the dataset checks, the generated data report with its charts, the fixed training, validation and test split, the MLflow tracking with the notebook's setup and data sections and a guide to reading the runs, the page design with a working prototype of the form and the result page, the preprocessing pipeline, the evaluation metrics and charts, the majority-class baseline, and the tuning of the five models with class weighting and threshold runs in the notebook |
+| Rei Putra Soemanto | The project setup, the test setup with a generated sample, the automatic checks on every pull request, the feature definitions, settings and prediction format that the notebook and the app share, the dataset checks, the generated data report with its charts, the fixed training, validation and test split, the MLflow tracking with the notebook's setup and data sections and a guide to reading the runs, the page design with a working prototype of the form and the result page, the preprocessing pipeline, the evaluation metrics and charts, the majority-class baseline, the tuning of the five models with class weighting and threshold runs in the notebook, the model selection with the single test evaluation, the fairness check with the run without gender and age, the explanation of each prediction, the pickle export with the model registry, the prediction API, the form and result pages connected to it, the Docker image, and the 20 deployment test cases |

@@ -9,6 +9,7 @@ from pydantic.alias_generators import to_camel
 
 PROJECT_DIR = Path(__file__).resolve().parents[2]
 SHARED_DIR = PROJECT_DIR / "shared"
+MODELS_DIR = PROJECT_DIR / "models"
 
 GridValue = str | int | float | None
 
@@ -37,6 +38,11 @@ class MlflowSettings(SharedModel):
     registered_model: str
 
 
+class Targets(SharedModel):
+    f1: float = Field(gt=0, le=1)
+    roc_auc: float = Field(gt=0, le=1)
+
+
 class Config(SharedModel):
     seed: int
     split: SplitRatios
@@ -49,6 +55,7 @@ class Config(SharedModel):
     age_groups: list[int] = Field(min_length=2)
     explain_top_k: int = Field(ge=1)
     simpler_model_margin: float = Field(ge=0, lt=1)
+    targets: Targets
 
     @model_validator(mode="after")
     def age_group_edges_increase(self) -> Self:
@@ -112,6 +119,19 @@ class FeatureSet(SharedModel):
     @property
     def keys(self) -> list[str]:
         return [feature.key for feature in self.features]
+
+
+class ModelInfo(SharedModel):
+    version: str
+    run_id: str
+    model_name: str
+    algorithm: str
+    threshold: float = Field(gt=0, lt=1)
+    features: list[str]
+    reference: dict[str, float]
+    sklearn_version: str
+    xgboost_version: str
+    exported_at: str
 
 
 def read_shared(name: str) -> str:

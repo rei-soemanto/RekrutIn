@@ -1,0 +1,350 @@
+{
+  "cases": [
+    {
+      "id": "valid-01",
+      "kind": "valid",
+      "source": "test row 0, actually hired",
+      "candidate": {
+        "age": 26,
+        "gender": 1,
+        "educationLevel": 2,
+        "experienceYears": 0,
+        "previousCompanies": 3,
+        "distanceFromCompany": 26.783827553853655,
+        "interviewScore": 48,
+        "skillScore": 78,
+        "personalityScore": 91,
+        "recruitmentStrategy": 1
+      }
+    },
+    {
+      "id": "valid-02",
+      "kind": "valid",
+      "source": "test row 3, actually not hired",
+      "candidate": {
+        "age": 34,
+        "gender": 1,
+        "educationLevel": 2,
+        "experienceYears": 5,
+        "previousCompanies": 2,
+        "distanceFromCompany": 6.407750728667837,
+        "interviewScore": 36,
+        "skillScore": 27,
+        "personalityScore": 70,
+        "recruitmentStrategy": 3
+      }
+    },
+    {
+      "id": "valid-03",
+      "kind": "valid",
+      "source": "test row 12, actually hired",
+      "candidate": {
+        "age": 30,
+        "gender": 0,
+        "educationLevel": 3,
+        "experienceYears": 12,
+        "previousCompanies": 5,
+        "distanceFromCompany": 5.2132183077925545,
+        "interviewScore": 96,
+        "skillScore": 46,
+        "personalityScore": 78,
+        "recruitmentStrategy": 3
+      }
+    },
+    {
+      "id": "valid-04",
+      "kind": "valid",
+      "source": "test row 18, actually not hired",
+      "candidate": {
+        "age": 43,
+        "gender": 1,
+        "educationLevel": 2,
+        "experienceYears": 14,
+        "previousCompanies": 1,
+        "distanceFromCompany": 40.45114222740671,
+        "interviewScore": 34,
+        "skillScore": 63,
+        "personalityScore": 10,
+        "recruitmentStrategy": 2
+      }
+    },
+    {
+      "id": "valid-05",
+      "kind": "valid",
+      "source": "test row 28, actually not hired",
+      "candidate": {
+        "age": 47,
+        "gender": 1,
+        "educationLevel": 3,
+        "experienceYears": 1,
+        "previousCompanies": 2,
+        "distanceFromCompany": 16.313394350230737,
+        "interviewScore": 38,
+        "skillScore": 88,
+        "personalityScore": 86,
+        "recruitmentStrategy": 2
+      }
+    },
+    {
+      "id": "valid-06",
+      "kind": "valid",
+      "source": "test row 37, actually hired",
+      "candidate": {
+        "age": 36,
+        "gender": 1,
+        "educationLevel": 3,
+        "experienceYears": 9,
+        "previousCompanies": 5,
+        "distanceFromCompany": 41.5786002175774,
+        "interviewScore": 92,
+        "skillScore": 32,
+        "personalityScore": 63,
+        "recruitmentStrategy": 2
+      }
+    },
+    {
+      "id": "valid-07",
+      "kind": "valid",
+      "source": "test row 38, actually hired",
+      "candidate": {
+        "age": 46,
+        "gender": 0,
+        "educationLevel": 3,
+        "experienceYears": 3,
+        "previousCompanies": 2,
+        "distanceFromCompany": 25.113700004077177,
+        "interviewScore": 61,
+        "skillScore": 21,
+        "personalityScore": 76,
+        "recruitmentStrategy": 1
+      }
+    },
+    {
+      "id": "valid-08",
+      "kind": "valid",
+      "source": "test row 48, actually not hired",
+      "candidate": {
+        "age": 34,
+        "gender": 0,
+        "educationLevel": 2,
+        "experienceYears": 1,
+        "previousCompanies": 2,
+        "distanceFromCompany": 10.189233255395058,
+        "interviewScore": 28,
+        "skillScore": 94,
+        "personalityScore": 35,
+        "recruitmentStrategy": 1
+      }
+    },
+    {
+      "id": "valid-09",
+      "kind": "valid",
+      "source": "test row 53, actually hired",
+      "candidate": {
+        "age": 39,
+        "gender": 1,
+        "educationLevel": 2,
+        "experienceYears": 11,
+        "previousCompanies": 1,
+        "distanceFromCompany": 21.394480425364,
+        "interviewScore": 36,
+        "skillScore": 37,
+        "personalityScore": 62,
+        "recruitmentStrategy": 1
+      }
+    },
+    {
+      "id": "valid-10",
+      "kind": "valid",
+      "source": "test row 56, actually not hired",
+      "candidate": {
+        "age": 24,
+        "gender": 0,
+        "educationLevel": 1,
+        "experienceYears": 5,
+        "previousCompanies": 5,
+        "distanceFromCompany": 37.40061288980987,
+        "interviewScore": 43,
+        "skillScore": 28,
+        "personalityScore": 53,
+        "recruitmentStrategy": 2
+      }
+    },
+    {
+      "id": "valid-11",
+      "kind": "valid",
+      "source": "test row 67, actually not hired",
+      "candidate": {
+        "age": 37,
+        "gender": 0,
+        "educationLevel": 2,
+        "experienceYears": 10,
+        "previousCompanies": 3,
+        "distanceFromCompany": 45.67023645439935,
+        "interviewScore": 60,
+        "skillScore": 13,
+        "personalityScore": 86,
+        "recruitmentStrategy": 3
+      }
+    },
+    {
+      "id": "valid-12",
+      "kind": "valid",
+      "source": "test row 92, actually hired",
+      "candidate": {
+        "age": 41,
+        "gender": 0,
+        "educationLevel": 4,
+        "experienceYears": 10,
+        "previousCompanies": 3,
+        "distanceFromCompany": 42.398823175112575,
+        "interviewScore": 10,
+        "skillScore": 40,
+        "personalityScore": 99,
+        "recruitmentStrategy": 1
+      }
+    },
+    {
+      "id": "edge-lowest",
+      "kind": "valid",
+      "source": "the lowest value of every range and the first option of every list",
+      "candidate": {
+        "age": 20,
+        "gender": 0,
+        "educationLevel": 1,
+        "experienceYears": 0,
+        "previousCompanies": 1,
+        "distanceFromCompany": 1.0,
+        "interviewScore": 0,
+        "skillScore": 0,
+        "personalityScore": 0,
+        "recruitmentStrategy": 1
+      }
+    },
+    {
+      "id": "edge-highest",
+      "kind": "valid",
+      "source": "the highest value of every range and the last option of every list",
+      "candidate": {
+        "age": 50,
+        "gender": 1,
+        "educationLevel": 4,
+        "experienceYears": 15,
+        "previousCompanies": 5,
+        "distanceFromCompany": 51.0,
+        "interviewScore": 100,
+        "skillScore": 100,
+        "personalityScore": 100,
+        "recruitmentStrategy": 3
+      }
+    },
+    {
+      "id": "invalid-missing-field",
+      "kind": "invalid",
+      "source": "age is left out",
+      "candidate": {
+        "gender": 1,
+        "educationLevel": 2,
+        "experienceYears": 0,
+        "previousCompanies": 3,
+        "distanceFromCompany": 26.783827553853655,
+        "interviewScore": 48,
+        "skillScore": 78,
+        "personalityScore": 91,
+        "recruitmentStrategy": 1
+      },
+      "field": "age"
+    },
+    {
+      "id": "invalid-above-maximum",
+      "kind": "invalid",
+      "source": "interviewScore is above its maximum of 100",
+      "candidate": {
+        "age": 26,
+        "gender": 1,
+        "educationLevel": 2,
+        "experienceYears": 0,
+        "previousCompanies": 3,
+        "distanceFromCompany": 26.783827553853655,
+        "interviewScore": 101,
+        "skillScore": 78,
+        "personalityScore": 91,
+        "recruitmentStrategy": 1
+      },
+      "field": "interviewScore"
+    },
+    {
+      "id": "invalid-negative-value",
+      "kind": "invalid",
+      "source": "experienceYears is negative",
+      "candidate": {
+        "age": 26,
+        "gender": 1,
+        "educationLevel": 2,
+        "experienceYears": -2,
+        "previousCompanies": 3,
+        "distanceFromCompany": 26.783827553853655,
+        "interviewScore": 48,
+        "skillScore": 78,
+        "personalityScore": 91,
+        "recruitmentStrategy": 1
+      },
+      "field": "experienceYears"
+    },
+    {
+      "id": "invalid-wrong-category",
+      "kind": "invalid",
+      "source": "recruitmentStrategy is not one of 1, 2 or 3",
+      "candidate": {
+        "age": 26,
+        "gender": 1,
+        "educationLevel": 2,
+        "experienceYears": 0,
+        "previousCompanies": 3,
+        "distanceFromCompany": 26.783827553853655,
+        "interviewScore": 48,
+        "skillScore": 78,
+        "personalityScore": 91,
+        "recruitmentStrategy": 4
+      },
+      "field": "recruitmentStrategy"
+    },
+    {
+      "id": "invalid-text-for-number",
+      "kind": "invalid",
+      "source": "skillScore is text instead of a number",
+      "candidate": {
+        "age": 26,
+        "gender": 1,
+        "educationLevel": 2,
+        "experienceYears": 0,
+        "previousCompanies": 3,
+        "distanceFromCompany": 26.783827553853655,
+        "interviewScore": 48,
+        "skillScore": "eighty",
+        "personalityScore": 91,
+        "recruitmentStrategy": 1
+      },
+      "field": "skillScore"
+    },
+    {
+      "id": "invalid-extra-field",
+      "kind": "invalid",
+      "source": "a name field is added, which RekrutIn never accepts",
+      "candidate": {
+        "age": 26,
+        "gender": 1,
+        "educationLevel": 2,
+        "experienceYears": 0,
+        "previousCompanies": 3,
+        "distanceFromCompany": 26.783827553853655,
+        "interviewScore": 48,
+        "skillScore": 78,
+        "personalityScore": 91,
+        "recruitmentStrategy": 1,
+        "name": "Candidate A"
+      },
+      "field": "name"
+    }
+  ]
+}

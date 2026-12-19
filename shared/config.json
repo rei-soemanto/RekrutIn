@@ -41,5 +41,6 @@
   "fairnessGap": 0.1,
   "ageGroups": [20, 30, 40, 51],
   "explainTopK": 3,
-  "simplerModelMargin": 0.01
+  "simplerModelMargin": 0.01,
+  "targets": { "f1": 0.8, "rocAuc": 0.85 }
 }

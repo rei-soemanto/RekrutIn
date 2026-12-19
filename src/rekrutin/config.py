@@ -37,6 +37,11 @@ class MlflowSettings(SharedModel):
     registered_model: str
 
 
+class Targets(SharedModel):
+    f1: float = Field(gt=0, le=1)
+    roc_auc: float = Field(gt=0, le=1)
+
+
 class Config(SharedModel):
     seed: int
     split: SplitRatios
@@ -49,6 +54,7 @@ class Config(SharedModel):
     age_groups: list[int] = Field(min_length=2)
     explain_top_k: int = Field(ge=1)
     simpler_model_margin: float = Field(ge=0, lt=1)
+    targets: Targets
 
     @model_validator(mode="after")
     def age_group_edges_increase(self) -> Self:

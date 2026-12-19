@@ -69,6 +69,10 @@ def log_files(paths: list[Path], folder: str) -> None:
         mlflow.log_artifact(str(path), folder)
 
 
+def log_table(table: pd.DataFrame, path: str) -> None:
+    mlflow.log_text(table.to_csv(index=False), path)
+
+
 def log_evaluation(evaluation: Evaluation, prefix: str) -> None:
     log_metrics(evaluation.metrics, prefix)
     log_figures({f"{prefix}-{name}": figure for name, figure in evaluation.figures.items()})

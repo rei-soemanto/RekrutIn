@@ -313,7 +313,7 @@ The pages served from the Docker image were checked at 360, 390, 768 and 1280 px
 
 ### Docker
 
-The `Dockerfile` starts from `python:3.11-slim` and installs the pinned runtime packages in `requirements.txt` (MLflow and the notebook tools are not needed to serve). It copies the app, the package, the shared files and the model, and runs uvicorn on port 7860 as a user without root rights, with a health check. The same image runs locally and as a Hugging Face Docker Space.
+The `Dockerfile` starts from `python:3.11-slim` and installs the pinned runtime packages in `requirements.txt` (MLflow and the notebook tools are not needed to serve). It copies the app, the package, the shared files and the model, and runs uvicorn on port 7860 as a user without root rights, with a health check.
 
 ```bash
 docker build -t rekrutin .
@@ -333,7 +333,7 @@ Evaluation check 4 sends 20 requests to the running service and compares the ans
 
 Every answer reported model version 1 and the run id of `select-forest-final`.
 
-The Hugging Face Space has been created, but the files are not uploaded yet, so the deployment test has not been run against it. The steps to upload and test it are in the README and in `docs/data/deployment-test.md`.
+The service is served from Docker and is not deployed to Hugging Face. The course accepts either and recommends Docker. On a free Hugging Face account a Docker Space needs paid hardware, and a static Space cannot run the Python model.
 
 ## 8. Conclusion and limitations
 
@@ -345,7 +345,7 @@ Limitations:
 - **The data is synthetic.** The model learned how the dataset was generated, with recruitment strategy as by far the strongest signal. It says nothing about real candidates and must not be used for real hiring decisions.
 - **Unusual inputs.** For a candidate far outside the training data, such as every score at 0, a tree model follows the nearest training rows. Its probability and explanation there are not meaningful: the lowest-edge test candidate is still recommended (0.455).
 - **One test evaluation on 225 rows.** The test score and the group gaps come from a small set of rows and would move with another split.
-- **The Space is not live yet.** The Docker image is tested; the Hugging Face Space still has to be uploaded and tested.
+- **No public link.** The service runs from the Docker image on a computer, not on a public host such as a Hugging Face Space.
 
 ## Appendix: reproducing the results
 

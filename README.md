@@ -54,20 +54,6 @@ uv run pytest tests/deploy                                             # the 20 
 uv export --no-default-groups --no-hashes --no-emit-project --format requirements-txt -o requirements.txt
 ```
 
-## Run it on Hugging Face
-
-The same image runs as a Hugging Face Docker Space. Create a Space with the Docker SDK and a blank template, log in with `uvx --from huggingface_hub hf auth login`, then upload the files the image needs and the Space README:
-
-```bash
-uvx --from huggingface_hub hf upload <account>/<space> . . --repo-type space \
-  --include "Dockerfile" --include ".dockerignore" --include "requirements.txt" \
-  --include "app/**" --include "src/rekrutin/**" --include "shared/**" --include "models/model.*" \
-  --exclude "**/__pycache__/**"
-uvx --from huggingface_hub hf upload <account>/<space> docs/space/README.md README.md --repo-type space
-```
-
-Upload again after every new export of the model; the Space rebuilds itself.
-
 ## Dataset
 
 Predicting Hiring Decisions in Recruitment Data by Rabie El Kharoua, published on Kaggle under CC BY 4.0. 1,500 synthetic candidate records with 10 features and a binary hiring decision.
@@ -97,9 +83,9 @@ The MLflow store (`mlflow.db`, `mlartifacts/`, `mlruns/`), notebook outputs and 
 | Prediction API | Done |
 | Page design | Done |
 | Web page | Done |
-| Docker image and Hugging Face Space | In progress |
+| Docker image | Done |
 | Deployment test cases | Done |
-| Deployment tests | In progress |
+| Deployment tests | Done |
 | Final experiment run | Done |
 | Final checks | Done |
 | Final report | Done |
@@ -125,7 +111,7 @@ The MLflow store (`mlflow.db`, `mlartifacts/`, `mlruns/`), notebook outputs and 
 - The form and the result page now use the real model through the API.
 - The service runs in a Docker image as a user without root rights, and 20 deployment cases check it against the notebook model, including six invalid requests.
 - The whole notebook was run once more from an empty MLflow store, which gives one complete set of 16 runs. A summary table at the end lists every run in order, and the run with all its outputs is saved in [the report folder](docs/report/rekrutin-final-run.html).
-- The Docker image passes all 20 deployment cases, with answers identical to the notebook model, every invalid request rejected and every answer in under a second. [The results](docs/data/deployment-test.md) are written up; the Hugging Face Space still has to be tested.
+- The Docker image passes all 20 deployment cases, with answers identical to the notebook model, every invalid request rejected and every answer in under a second. [The results](docs/data/deployment-test.md) are written up.
 - A fresh clone was checked end to end, and every product rule was checked against the code and the runs. [The checklist](docs/report/final-qa.md) also lists what is still open.
 - [The final report](docs/report/report.md) covers the data, the tracked workflow, the models, the test evaluation, the fairness results with the gap that is above its target, and the deployment.
 - [A demo and test guide](docs/report/study-guide.md) shows how to run the demo, follow the deployed model back to its run, and answer questions about every run.

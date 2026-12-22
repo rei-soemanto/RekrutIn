@@ -7,7 +7,7 @@ Evaluation check 4: the same 20 requests are sent to the running service and to 
 | 100% identical outputs on the valid cases | Met on the Docker image: 14 of 14, probability equal to 6 decimals and the same recommendation |
 | Invalid inputs rejected | Met on the Docker image: 6 of 6 rejected with status 422 and a message in words |
 | Response under 1 s | Met on the Docker image: the slowest answer took 159 ms |
-| The same on the Hugging Face Space | Not tested yet: the Space is created but runs nothing yet (see below) |
+| The same on Hugging Face | Not deployed there; the service runs from the Docker image (see below) |
 
 ## How it was run
 
@@ -53,14 +53,4 @@ The model agrees with the actual decision on all 12 test rows; on the whole test
 
 ## Hugging Face Space
 
-The Space exists but is not running RekrutIn yet: it was created with the Gradio SDK and no files have been uploaded, so it reports that it has no app file. It is also private, so the test can only reach it with a token. To test it:
-
-1. Upload the files with the commands in the README section "Run it on Hugging Face". The Space README sets the Docker SDK and port 7860.
-2. Wait until the Space shows "Running", then run the cases against it:
-
-   ```bash
-   REKRUTIN_URL=https://<account>-<space>.hf.space uv run pytest tests/deploy
-   ```
-
-   A private Space answers only with a token; make it public for the demo, or test it while logged in.
-3. Add the result to the table above.
+The service is not deployed to Hugging Face. The course asks for the model on Hugging Face or in Docker, with Docker recommended, and the Docker image above meets every target. A Hugging Face Space was created, but on a free account it could only run on ZeroGPU hardware, which works only with the Gradio SDK, and the Docker SDK needs paid hardware. A static Space cannot run the model, because it serves files and runs no Python. The demo runs the same Docker image locally.

@@ -21,7 +21,6 @@ How to run the demo, and how to answer questions about the training runs. Every 
 
    Open http://localhost:7860. http://localhost:7860/health should answer `ok` with model version 1.
 4. Keep `docs/report/rekrutin-final-run.html` open in a browser tab. It is the notebook with all its outputs, so it works even if something fails to start.
-5. If the Hugging Face Space has been uploaded and made public, open it too, as a second copy of the service.
 
 Do not run the notebook again on the official store before the test. It would add a second set of runs, and the test scores would be tagged `test_reuse=true`.
 

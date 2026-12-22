@@ -47,7 +47,7 @@ The checks made before the code freeze, on a fresh clone of the repository, with
 
 | Check | Result |
 |---|---|
-| Features table | True: every finished feature is Done; the data report findings and the Hugging Face Space are In progress |
+| Features table | True: every finished feature is Done; the data report findings are In progress |
 | Progress so far | Every line describes something that is merged or in this branch |
 | Contributors | Lists only finished work |
 
@@ -57,6 +57,6 @@ The checks made before the code freeze, on a fresh clone of the repository, with
 
 ## Still open
 
-- The Hugging Face Space is created but empty, with the Gradio SDK; the files still have to be uploaded, and the deployment cases run against it.
+- The service is not deployed to Hugging Face: a Docker Space needs paid hardware on a free account. Docker is the deployment the course recommends, and it is tested.
 - The written data report findings are not in the repository yet.
 - The recall gap between men and women on the test rows (0.208) is above the target. It is discussed in the evaluation section of the report.

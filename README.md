@@ -39,7 +39,7 @@ Built for the Machine Learning course at Universitas Ciputra Surabaya. Supports 
 ```bash
 uv sync
 uv run nbstripout --install                                            # once per clone, clears notebook outputs on commit
-uv run mlflow ui --backend-store-uri sqlite:///mlflow.db --port 5050   # http://127.0.0.1:5050
+uv run mlflow ui --backend-store-uri sqlite:///mlflow.db --port 5050 --workers 1  # http://127.0.0.1:5050
 uv run jupyter lab notebooks/rekrutin.ipynb                            # run the experiments
 uv run uvicorn app.main:app --reload --port 8000                       # http://localhost:8000
 

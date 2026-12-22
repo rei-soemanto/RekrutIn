@@ -21,8 +21,18 @@ from rekrutin.metrics import Evaluation
 
 MODEL_NAME = "model"
 NAME_PART = re.compile(r"[a-z0-9]+(-[a-z0-9]+)*")
-START_COMMAND = "uv run mlflow ui --backend-store-uri sqlite:///mlflow.db --port 5050"
+START_COMMAND = "uv run mlflow ui --backend-store-uri sqlite:///mlflow.db --port 5050 --workers 1"
 QUIET_LOGGERS = ("mlflow.sklearn", "mlflow.utils.environment", "mlflow.models.model")
+STAGE_ORDER = ("data-report", "baseline", "tune", "threshold", "select", "fairness")
+SUMMARY_METRICS = (
+    "cv_f1",
+    "val_f1",
+    "val_recall",
+    "val_precision",
+    "val_roc_auc",
+    "test_f1",
+    "test_roc_auc",
+)
 
 
 def connect(tracking_uri: str | None = None) -> None:
@@ -117,6 +127,30 @@ def _log_sklearn_model(pipeline: Pipeline, X_example: pd.DataFrame) -> None:
 def register(run_id: str) -> str:
     registered_name = load_config().mlflow.registered_model
     return str(mlflow.register_model(f"runs:/{run_id}/{MODEL_NAME}", registered_name).version)
+
+
+def run_summary() -> pd.DataFrame:
+    runs = mlflow.search_runs(
+        experiment_names=[load_config().mlflow.experiment], output_format="pandas"
+    )
+    if runs.empty:
+        raise ValueError("no runs in the experiment yet")
+    table = pd.DataFrame(
+        {
+            "run": runs["tags.mlflow.runName"],
+            "stage": runs["tags.stage"],
+            "owner": runs["tags.owner"],
+            "threshold": pd.to_numeric(runs.get("params.threshold"), errors="coerce"),
+        }
+    )
+    for metric in SUMMARY_METRICS:
+        table[metric] = runs.get(f"metrics.{metric}")
+    table["test_reuse"] = runs.get("tags.test_reuse")
+    table["stage_order"] = table["stage"].map({stage: n for n, stage in enumerate(STAGE_ORDER)})
+    table = table.sort_values(
+        ["stage_order", "val_f1"], ascending=[True, False], na_position="last"
+    )
+    return table.drop(columns="stage_order").set_index("run")
 
 
 def _check_server(uri: str) -> None:

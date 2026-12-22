@@ -1,6 +1,6 @@
 {
   "version": "1",
-  "runId": "a3a3f8df19574c259419737a2bf83a76",
+  "runId": "c1b50120544e44a6a4ebbdafd9b4dd8d",
   "modelName": "RekrutIn",
   "algorithm": "Random Forest",
   "threshold": 0.37,
@@ -30,5 +30,5 @@
   },
   "sklearnVersion": "1.7.2",
   "xgboostVersion": "3.2.0",
-  "exportedAt": "2026-12-19T06:30:36+00:00"
+  "exportedAt": "2026-12-22T02:09:55+00:00"
 }

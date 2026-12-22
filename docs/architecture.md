@@ -191,4 +191,4 @@ read_info(folder: Path = MODELS_DIR) -> ModelInfo
 uv export --no-default-groups --no-hashes --no-emit-project --format requirements-txt -o requirements.txt
 ```
 
-The `Dockerfile` starts from `python:3.11-slim`, copies `app`, `src/rekrutin`, `shared` and the two model files, runs as a user without root rights (uid 1000, as Hugging Face Spaces expects) and starts uvicorn on port 7860. `docs/space/README.md` is the README of the Hugging Face Space, with the settings the Space reads.
+The `Dockerfile` starts from `python:3.11-slim`, copies `app`, `src/rekrutin`, `shared` and the two model files, runs as a user without root rights (uid 1000) and starts uvicorn on port 7860.

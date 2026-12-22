@@ -7,7 +7,7 @@ Every model in this project is trained inside an MLflow run. A run is the record
 From the repository root, start the server and leave the terminal open:
 
 ```bash
-uv run mlflow ui --backend-store-uri sqlite:///mlflow.db --port 5050
+uv run mlflow ui --backend-store-uri sqlite:///mlflow.db --port 5050 --workers 1
 ```
 
 Then open http://127.0.0.1:5050. The runs are stored in `mlflow.db` and the charts and models in `mlartifacts/`. Both stay on your computer and are never committed, so you only see the runs that were made on that computer.
@@ -18,7 +18,7 @@ In a second terminal, open the notebook and run it from the top:
 uv run jupyter lab notebooks/rekrutin.ipynb
 ```
 
-If a cell says "No MLflow server", the server is not running.
+If a cell says "No MLflow server", the server is not running. `--workers 1` keeps the server to one process: with several, the first run on a new `mlflow.db` can time out while they all set up the store at once.
 
 ## How runs are named
 

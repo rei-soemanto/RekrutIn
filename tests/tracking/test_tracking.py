@@ -39,10 +39,11 @@ def test_connect_says_how_to_start_a_missing_server() -> None:
         tracking.connect("http://127.0.0.1:9")
 
 
-def test_start_command_uses_the_configured_port() -> None:
+def test_start_command_uses_the_configured_port_and_one_worker() -> None:
     port = load_config().mlflow.tracking_uri.rsplit(":", 1)[1]
 
-    assert tracking.START_COMMAND.endswith(f"--port {port}")
+    assert f"--port {port} " in tracking.START_COMMAND
+    assert tracking.START_COMMAND.endswith("--workers 1")
 
 
 def test_a_run_has_the_standard_name_and_tags(connected: None) -> None:
@@ -112,3 +113,33 @@ def test_a_registered_model_predicts_like_the_logged_one(
     assert version == "1"
     assert (loaded.predict_proba(X) == pipeline.predict_proba(X)).all()
     assert tracking.register(run.info.run_id) == "2"
+
+
+def test_the_summary_lists_every_run_in_stage_order(connected: None) -> None:
+    for stage, model, f1 in [
+        ("tune", "tree", 0.7),
+        ("baseline", "majority", 0.0),
+        ("tune", "forest", 0.8),
+    ]:
+        with tracking.start_run(stage, model, "default", owner="Rei"):
+            tracking.log_params({"threshold": 0.5})
+            tracking.log_metrics({"f1": f1}, prefix="val")
+    with tracking.start_run("data-report", "eda", "v1", owner="Rei"):
+        tracking.log_metrics({"issues": 0}, prefix="data")
+
+    summary = tracking.run_summary()
+
+    assert summary.index.tolist() == [
+        "data-report-eda-v1",
+        "baseline-majority-default",
+        "tune-forest-default",
+        "tune-tree-default",
+    ]
+    assert summary.loc["tune-forest-default", "val_f1"] == 0.8
+    assert summary.loc["tune-tree-default", "threshold"] == 0.5
+    assert {"stage", "owner", "test_f1", "test_reuse"} <= set(summary.columns)
+
+
+def test_the_summary_needs_runs(connected: None) -> None:
+    with pytest.raises(ValueError, match="no runs"):
+        tracking.run_summary()

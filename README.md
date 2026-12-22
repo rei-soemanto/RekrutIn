@@ -39,7 +39,7 @@ Built for the Machine Learning course at Universitas Ciputra Surabaya. Supports 
 ```bash
 uv sync
 uv run nbstripout --install                                            # once per clone, clears notebook outputs on commit
-uv run mlflow ui --backend-store-uri sqlite:///mlflow.db --port 5050   # http://127.0.0.1:5050
+uv run mlflow ui --backend-store-uri sqlite:///mlflow.db --port 5050 --workers 1  # http://127.0.0.1:5050
 uv run jupyter lab notebooks/rekrutin.ipynb                            # run the experiments
 uv run uvicorn app.main:app --reload --port 8000                       # http://localhost:8000
 
@@ -53,20 +53,6 @@ uv run pytest tests/deploy                                             # the 20 
 ```bash
 uv export --no-default-groups --no-hashes --no-emit-project --format requirements-txt -o requirements.txt
 ```
-
-## Run it on Hugging Face
-
-The same image runs as a Hugging Face Docker Space. Create a Space with the Docker SDK and a blank template, log in with `uvx --from huggingface_hub hf auth login`, then upload the files the image needs and the Space README:
-
-```bash
-uvx --from huggingface_hub hf upload <account>/<space> . . --repo-type space \
-  --include "Dockerfile" --include ".dockerignore" --include "requirements.txt" \
-  --include "app/**" --include "src/rekrutin/**" --include "shared/**" --include "models/model.*" \
-  --exclude "**/__pycache__/**"
-uvx --from huggingface_hub hf upload <account>/<space> docs/space/README.md README.md --repo-type space
-```
-
-Upload again after every new export of the model; the Space rebuilds itself.
 
 ## Dataset
 
@@ -97,8 +83,13 @@ The MLflow store (`mlflow.db`, `mlartifacts/`, `mlruns/`), notebook outputs and 
 | Prediction API | Done |
 | Page design | Done |
 | Web page | Done |
-| Docker image and Hugging Face Space | In progress |
+| Docker image | Done |
 | Deployment test cases | Done |
+| Deployment tests | Done |
+| Final experiment run | Done |
+| Final checks | Done |
+| Final report | Done |
+| Demo and test guide | Done |
 
 ## Progress so far
 
@@ -119,9 +110,14 @@ The MLflow store (`mlflow.db`, `mlartifacts/`, `mlruns/`), notebook outputs and 
 - The API answers with the recommendation, the probability, the threshold, the three reasons, the model version and the note that a person decides, and it rejects every value outside the allowed limits with a message in words.
 - The form and the result page now use the real model through the API.
 - The service runs in a Docker image as a user without root rights, and 20 deployment cases check it against the notebook model, including six invalid requests.
+- The whole notebook was run once more from an empty MLflow store, which gives one complete set of 16 runs. A summary table at the end lists every run in order, and the run with all its outputs is saved in [the report folder](docs/report/rekrutin-final-run.html).
+- The Docker image passes all 20 deployment cases, with answers identical to the notebook model, every invalid request rejected and every answer in under a second. [The results](docs/data/deployment-test.md) are written up.
+- A fresh clone was checked end to end, and every product rule was checked against the code and the runs. [The checklist](docs/report/final-qa.md) also lists what is still open.
+- [The final report](docs/report/report.md) covers the data, the tracked workflow, the models, the test evaluation, the fairness results with the gap that is above its target, and the deployment.
+- [A demo and test guide](docs/report/study-guide.md) shows how to run the demo, follow the deployed model back to its run, and answer questions about every run.
 
 ## Contributors
 
 | Name | What they built |
 |---|---|
-| Rei Putra Soemanto | The project setup, the test setup with a generated sample, the automatic checks on every pull request, the feature definitions, settings and prediction format that the notebook and the app share, the dataset checks, the generated data report with its charts, the fixed training, validation and test split, the MLflow tracking with the notebook's setup and data sections and a guide to reading the runs, the page design with a working prototype of the form and the result page, the preprocessing pipeline, the evaluation metrics and charts, the majority-class baseline, the tuning of the five models with class weighting and threshold runs in the notebook, the model selection with the single test evaluation, the fairness check with the run without gender and age, the explanation of each prediction, the pickle export with the model registry, the prediction API, the form and result pages connected to it, the Docker image, and the 20 deployment test cases |
+| Rei Putra Soemanto | The project setup, the test setup with a generated sample, the automatic checks on every pull request, the feature definitions, settings and prediction format that the notebook and the app share, the dataset checks, the generated data report with its charts, the fixed training, validation and test split, the MLflow tracking with the notebook's setup and data sections and a guide to reading the runs, the page design with a working prototype of the form and the result page, the preprocessing pipeline, the evaluation metrics and charts, the majority-class baseline, the tuning of the five models with class weighting and threshold runs in the notebook, the model selection with the single test evaluation, the fairness check with the run without gender and age, the explanation of each prediction, the pickle export with the model registry, the prediction API, the form and result pages connected to it, the Docker image, the 20 deployment test cases, the final run of the whole notebook with a summary of every run, the deployment test results, the final checks, the final report, and the demo and test guide |

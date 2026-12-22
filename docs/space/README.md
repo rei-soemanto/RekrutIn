@@ -2,7 +2,7 @@
 title: RekrutIn
 sdk: docker
 app_port: 7860
-short_description: A hiring recommendation with its reasons, from a tracked model
+short_description: A hiring recommendation that explains itself
 ---
 
 # RekrutIn

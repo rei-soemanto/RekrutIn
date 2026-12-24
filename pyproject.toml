@@ -34,6 +34,7 @@ select = ["E", "F", "I", "B", "UP", "ANN"]
 
 [tool.uv]
 default-groups = ["dev", "train"]
+exclude-dependencies = ["nvidia-nccl-cu12"]
 
 [dependency-groups]
 train = [

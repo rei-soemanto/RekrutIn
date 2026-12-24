@@ -49,7 +49,6 @@ The checks made before the code freeze, on a fresh clone of the repository, with
 |---|---|
 | Features table | True: every finished feature is Done; the data report findings are In progress |
 | Progress so far | Every line describes something that is merged or in this branch |
-| Contributors | Lists only finished work |
 
 ## Fixed during QA
 

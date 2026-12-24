@@ -191,4 +191,6 @@ read_info(folder: Path = MODELS_DIR) -> ModelInfo
 uv export --no-default-groups --no-hashes --no-emit-project --format requirements-txt -o requirements.txt
 ```
 
+XGBoost asks for `nvidia-nccl-cu12` on Linux, a 337 MB library for training on several GPUs. RekrutIn runs on the CPU, so `exclude-dependencies` in `pyproject.toml` leaves it out. The `Dockerfile` installs with `--no-deps`, because pip would otherwise add it back; `requirements.txt` already lists every package the service needs.
+
 The `Dockerfile` starts from `python:3.11-slim`, copies `app`, `src/rekrutin`, `shared` and the two model files, runs as a user without root rights (uid 1000) and starts uvicorn on port 7860.

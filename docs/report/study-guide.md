@@ -80,6 +80,47 @@ What to answer:
 - **Why not SMA/SMK or D3 for type 1?** Neither is a bachelor's degree: article 5 puts secondary school at level 2 and D3 at level 5. The data also does not show type 1 as a lower level.
 - **Does it change a prediction?** No. Only the text on the form changed; the model still receives 1 or 2.
 
+## Hard questions about the data
+
+Short answers to say out loud. Agree about the data, then show the workflow.
+
+**What is the difference between Bachelor's type 1 and type 2?**
+
+> "The dataset does not explain it. We give D4 and S1 as examples because they are at the same level in Indonesia. That match is our interpretation."
+
+The sources are in [the section above](#proof-the-two-bachelors-options).
+
+**Why does a candidate with 0 years of experience have 1 to 5 previous companies?**
+
+> "The data is synthetic, and its columns look independently generated, so some combinations are unrealistic. We kept the data unchanged."
+
+The numbers, if asked: 98 of the 1,500 candidates have 0 years of experience, and all of them have at least 1 previous company, because 1 is the lowest value in the dataset. The correlation between experience and previous companies is 0.02, which is close to none. The first demo candidate (test row 0) has 0 years and 3 companies, so expect this question there.
+
+**So your project is nonsense and unrealistic?**
+
+> "The data is unrealistic, and our proposal says so: the model cannot be used for real hiring without retraining on real data. The goal of the project is the full MLOps cycle: tracked training, a fair comparison of models, one honest test, a versioned model and a tested deployment. All of that works."
+
+Then show it: the run id on the result page, that run in MLflow, and the tuning run behind it.
+
+**Why don't you find a realistic dataset and use it for your app?**
+
+> "Real hiring data with real decisions is very hard to get, because applicant records are private. We needed public, licensed data with a clear hired or not hired label. With real data from a company, we would update the feature definitions, retrain, check fairness again and redeploy."
+
+Two sources to show:
+
+- [Synthetic CVs to build and test fairness-aware hiring tools](https://arxiv.org/abs/2508.21179) (2025): its authors say that suitable CV datasets for research on hiring bias "do not exist", so they built 1,730 synthetic CVs.
+- [FairJob](https://arxiv.org/abs/2407.03059) (2024): a real dataset, but about job recommendations in advertising, not about who gets hired.
+
+Say "very hard to get", never "impossible". If the lecturer says we could have looked harder, agree: we chose this dataset for its clear label, open licence and lack of personal data, and the price is realism.
+
+**Then what does F1 0.853 prove?**
+
+> "That the model learned the patterns in this dataset and holds up on rows it never saw. The majority baseline scores 0. It does not prove that it works at a real company."
+
+**Would you deploy this in a real company?**
+
+> "No. It needs real data first, and it misses our fairness target: the recall gap is 0.208 against 0.10. That is why every result says that a person makes the final decision."
+
 ## How `model.pkl` links to its run
 
 1. The notebook's run `select-forest-final` trains the chosen model and logs it.

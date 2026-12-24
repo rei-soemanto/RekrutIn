@@ -117,9 +117,3 @@ The MLflow store (`mlflow.db`, `mlartifacts/`, `mlruns/`), notebook outputs and 
 - A fresh clone was checked end to end, and every product rule was checked against the code and the runs. [The checklist](docs/report/final-qa.md) also lists what is still open.
 - [The final report](docs/report/report.md) covers the data, the tracked workflow, the models, the test evaluation, the fairness results with the gap that is above its target, and the deployment.
 - [A demo and test guide](docs/report/study-guide.md) shows how to run the demo, follow the deployed model back to its run, and answer questions about every run.
-
-## Contributors
-
-| Name | What they built |
-|---|---|
-| Rei Putra Soemanto | The project setup, the test setup with a generated sample, the automatic checks on every pull request, the feature definitions, settings and prediction format that the notebook and the app share, the dataset checks, the generated data report with its charts, the fixed training, validation and test split, the MLflow tracking with the notebook's setup and data sections and a guide to reading the runs, the page design with a working prototype of the form and the result page, the preprocessing pipeline, the evaluation metrics and charts, the majority-class baseline, the tuning of the five models with class weighting and threshold runs in the notebook, the model selection with the single test evaluation, the fairness check with the run without gender and age, the explanation of each prediction, the pickle export with the model registry, the prediction API, the form and result pages connected to it, the explained bachelor's options with their source, the Docker image, the 20 deployment test cases, the final run of the whole notebook with a summary of every run, the deployment test results, the final checks, the final report, and the demo and test guide |

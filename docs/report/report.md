@@ -37,6 +37,8 @@ The data is "Predicting Hiring Decisions in Recruitment Data" by Rabie El Kharou
 | Personality score | Whole number | 0 to 100 |
 | Recruitment strategy | Category | 1 Aggressive, 2 Moderate, 3 Conservative |
 
+The data card names two types of bachelor's degree but does not explain how they differ. The form gives an Indonesian example for each: an applied degree (D4, Sarjana Terapan) for type 1 and an academic degree (S1, Sarjana) for type 2. This match is our interpretation, not the author's. Both degrees are at level 6 of the national qualification framework ([Presidential Regulation 8 of 2012](https://pika.ugm.ac.id/wp-content/uploads/sites/1698/2022/08/Peraturan-Presiden-No-8-Tahun-2012-Kerangka-Kualifikasi-Nasional-Indonesia.pdf), article 5), and in the data the two types are hired at almost the same rate (22.8% and 23.4%; Fisher's exact test, p = 0.87). The examples change only the text on the form, not the model.
+
 The meaning of every code was checked against the Kaggle data card before it went on the page. These definitions live in one file, `shared/features.json`. The data check, the API and the form all read their limits from it.
 
 ### What the check found

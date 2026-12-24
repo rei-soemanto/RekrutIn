@@ -33,18 +33,18 @@
       "name": "EducationLevel",
       "key": "educationLevel",
       "label": "Education level",
-      "hint": "Choose the highest level completed.",
+      "hint": "Choose the highest level completed. The data covers bachelor's degrees and above.",
       "type": "category",
       "categories": [
         {
           "value": 1,
           "label": "Bachelor's (type 1)",
-          "description": "undergraduate degree, coded 1 in the data"
+          "description": "for example an applied degree (D4, Sarjana Terapan)"
         },
         {
           "value": 2,
           "label": "Bachelor's (type 2)",
-          "description": "undergraduate degree, coded 2 in the data"
+          "description": "for example an academic degree (S1, Sarjana)"
         },
         {
           "value": 3,

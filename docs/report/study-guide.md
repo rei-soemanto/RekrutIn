@@ -30,11 +30,12 @@ Do not run the notebook again on the official store before the test. It would ad
 |---|---|---|
 | 1 | The form at http://localhost:7860 | A recruiter enters ten attributes. Above every field it says what to enter, and the dropdowns explain every option. There is no name or ID field. |
 | 2 | Type 120 as the interview score | Every value outside its limits is caught with a message in words. The API checks the same limits from the same file, `shared/features.json`. |
-| 3 | Fill in a candidate and send | The result page shows the recommendation, the probability against the threshold of 0.37, the three features that mattered most, and the note that a person decides. |
-| 4 | The line "Model v1 · Random Forest · run c1b5012" on the result page | This is the registered model and the run it came from. Now we follow it back in MLflow. |
-| 5 | MLflow: **Model registry**, **RekrutIn**, version 1 | Version 1 came from the run `select-forest-final`. |
-| 6 | Open `select-forest-final` | Its parameters, its test metrics (F1 0.853, ROC-AUC 0.936), its tags, and the artifacts: charts, the selection table, the checks and the fairness tables. |
-| 7 | The **Runs** page, all 16 runs | Every run behind the model: the data report, the baseline, 10 tuning runs, 2 threshold runs, the selection and the run without gender and age. |
+| 3 | Open the **Education level** list | The dataset has two types of bachelor's degree and does not explain the difference. We give an Indonesian example for each, D4 and S1, which are at the same level. This is our interpretation; the proof is [below](#proof-the-two-bachelors-options). |
+| 4 | Fill in a candidate and send | The result page shows the recommendation, the probability against the threshold of 0.37, the three features that mattered most, and the note that a person decides. |
+| 5 | The line "Model v1 · Random Forest · run c1b5012" on the result page | This is the registered model and the run it came from. Now we follow it back in MLflow. |
+| 6 | MLflow: **Model registry**, **RekrutIn**, version 1 | Version 1 came from the run `select-forest-final`. |
+| 7 | Open `select-forest-final` | Its parameters, its test metrics (F1 0.853, ROC-AUC 0.936), its tags, and the artifacts: charts, the selection table, the checks and the fairness tables. |
+| 8 | The **Runs** page, all 16 runs | Every run behind the model: the data report, the baseline, 10 tuning runs, 2 threshold runs, the selection and the run without gender and age. |
 
 Two candidates from the test rows, with clear reasons:
 
@@ -49,6 +50,35 @@ Two candidates from the test rows, with clear reasons:
 | Result | 0.945; strategy, personality and skill raise it | 0.176; the 1 year of experience lowers it most |
 
 Both were actually decided this way. Showing them does not change any score: the test evaluation is the logged run, not the page.
+
+## Proof: the two Bachelor's options
+
+Open these if someone asks where "type 1" and "type 2" come from, or why D4 and S1 are the examples.
+
+**1. The dataset names the two types and explains nothing more.** The [Kaggle data card](https://www.kaggle.com/datasets/rabieelkharoua/predicting-hiring-decisions-in-recruitment-data), under "Education Level", says:
+
+> - 1: Bachelor's (Type 1)
+> - 2: Bachelor's (Type 2)
+> - 3: Master's
+> - 4: PhD
+
+**2. D4 and S1 are at the same level in Indonesia.** [Presidential Regulation 8 of 2012 (Perpres 8/2012)](https://pika.ugm.ac.id/wp-content/uploads/sites/1698/2022/08/Peraturan-Presiden-No-8-Tahun-2012-Kerangka-Kualifikasi-Nasional-Indonesia.pdf) on the national qualification framework (KKNI), article 5, page 4:
+
+> e. lulusan Diploma 3 paling rendah setara dengan jenjang 5;
+>
+> f. lulusan Diploma 4 atau Sarjana Terapan dan Sarjana paling rendah setara dengan jenjang 6;
+
+In English: Diploma 3 graduates are at least level 5; Diploma 4 or applied bachelor's graduates, and bachelor's graduates, are at least level 6.
+
+![Article 5 of Perpres 8/2012](images/kkni-article-5.png)
+
+**3. The data treats the two types almost the same.** 70 of 307 type 1 candidates were hired (22.8%) and 173 of 740 type 2 candidates (23.4%). The difference is not significant (Fisher's exact test, p = 0.87).
+
+What to answer:
+
+- **Does the dataset say type 1 is D4?** No. The match is our interpretation, chosen because D4 and S1 are two kinds of bachelor's degree at one level. S1 is given to type 2 because it is the larger group.
+- **Why not SMA/SMK or D3 for type 1?** Neither is a bachelor's degree: article 5 puts secondary school at level 2 and D3 at level 5. The data also does not show type 1 as a lower level.
+- **Does it change a prediction?** No. Only the text on the form changed; the model still receives 1 or 2.
 
 ## How `model.pkl` links to its run
 

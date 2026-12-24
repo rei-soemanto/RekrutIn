@@ -33,7 +33,14 @@ The meanings and ranges below come from the Kaggle data card, except for the dis
 | `RecruitmentStrategy` | 1 aggressive, 2 moderate, 3 conservative |
 | `HiringDecision` | 0 not hired, 1 hired |
 
-The data card does not explain how the two types of bachelor's degree differ.
+## The two types of bachelor's degree
+
+The data card does not explain how the two types of bachelor's degree differ. The form gives an Indonesian example for each: an applied degree (D4, Sarjana Terapan) for type 1 and an academic degree (S1, Sarjana) for type 2. **This match is the team's interpretation, not the author's.** It rests on two facts:
+
+- In the data the two types are hired at almost the same rate: 70 of 307 (22.8%) for type 1 and 173 of 740 (23.4%) for type 2. The difference is not significant (Fisher's exact test, p = 0.87), so the data does not show type 1 as a lower level.
+- In Indonesia, D4 and S1 are two kinds of degree at the same level. Article 5 of [Presidential Regulation 8 of 2012](https://pika.ugm.ac.id/wp-content/uploads/sites/1698/2022/08/Peraturan-Presiden-No-8-Tahun-2012-Kerangka-Kualifikasi-Nasional-Indonesia.pdf) places both at level 6 of the national qualification framework (KKNI). D3 is at least level 5 and secondary school at least level 2, so neither fits a bachelor's degree.
+
+Which of the two is type 1 cannot be known from the data. S1 is given to type 2 because type 2 is the larger group. The examples change only the text on the form, never the codes, the model or a prediction.
 
 ## Known difference from the data card
 

@@ -110,6 +110,7 @@ The MLflow store (`mlflow.db`, `mlartifacts/`, `mlruns/`), notebook outputs and 
 - The API answers with the recommendation, the probability, the threshold, the three reasons, the model version and the note that a person decides, and it rejects every value outside the allowed limits with a message in words.
 - The form and the result page now use the real model through the API.
 - The two bachelor's options on the form now have an Indonesian example each, and [the data notes](data/README.md) explain why they were chosen and that the dataset itself does not define them.
+- The Docker image leaves out a 337 MB graphics card library that the service never uses, so it is smaller and quicker to build.
 - The service runs in a Docker image as a user without root rights, and 20 deployment cases check it against the notebook model, including six invalid requests.
 - The whole notebook was run once more from an empty MLflow store, which gives one complete set of 16 runs. A summary table at the end lists every run in order, and the run with all its outputs is saved in [the report folder](docs/report/rekrutin-final-run.html).
 - The Docker image passes all 20 deployment cases, with answers identical to the notebook model, every invalid request rejected and every answer in under a second. [The results](docs/data/deployment-test.md) are written up.

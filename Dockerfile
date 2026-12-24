@@ -11,7 +11,7 @@ RUN useradd --create-home --uid 1000 rekrutin
 WORKDIR /app
 
 COPY requirements.txt .
-RUN pip install -r requirements.txt
+RUN pip install --no-deps -r requirements.txt
 
 COPY shared/ shared/
 COPY src/rekrutin/ src/rekrutin/
